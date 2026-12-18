@@ -1,0 +1,27 @@
+=== installabilite de dependances ===
+
+univers :
+  app 1.0  ->  lib in ['1.0', '2.0']
+  lib 1.0  ->  —
+  lib 2.0  ->  core in ['2.0']
+  core 1.0  ->  —
+  core 2.0  ->  —
+  outil 1.0  ->  lib in ['1.0']
+  moderne 1.0  ->  lib in ['2.0']
+
+--- requete : app seul (app) ---
+installable : OUI
+gel (versions forcees) :
+  app 1.0
+
+--- requete : app + outil (app, outil) ---
+installable : OUI
+gel (versions forcees) :
+  app 1.0
+  lib 1.0
+  outil 1.0
+
+--- requete : outil + moderne  (conflit) (outil, moderne) ---
+installable : NON
+MUS (2) : installer outil, installer moderne
+MSC (1) : installer moderne

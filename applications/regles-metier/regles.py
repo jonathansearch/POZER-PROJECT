@@ -12,110 +12,11 @@ Section de RATISS : les CONTRAINTES D'ENTREPRISE (IAM, conformite, tarification)
 """
 
 
-def _simplifie(clauses, lit):
-    """Applique le litteral `lit`=(nom, valeur). Rend None si contradiction."""
-    out = []
-    for c in clauses:
-        if lit in c:
-            continue
-        oppose = (lit[0], not lit[1])
-        if oppose in c:
-            nc = c - {oppose}
-            if not nc:
-                return None
-            out.append(nc)
-        else:
-            out.append(c)
-    return out
+import pathlib
+import sys
 
-
-def sat(clauses):
-    """DPLL : la base est-elle satisfiable ?"""
-    clauses = [set(c) for c in clauses]
-
-    def rec(cl):
-        while True:
-            unite = None
-            for c in cl:
-                if len(c) == 1:
-                    unite = next(iter(c))
-                    break
-            if unite is None:
-                break
-            cl = _simplifie(cl, unite)
-            if cl is None:
-                return False
-        if not cl:
-            return True
-        c = min(cl, key=len)
-        nom = next(iter(c))[0]
-        for val in (True, False):
-            cl2 = _simplifie(cl, (nom, val))
-            if cl2 is not None and rec(cl2):
-                return True
-        return False
-
-    return rec(clauses)
-
-
-def variables(clauses):
-    return sorted({l[0] for c in clauses for l in c})
-
-
-def gel(clauses):
-    """Les faits forces : vraie dans tous les modeles, ou faux dans tous."""
-    vs = variables(clauses)
-    forces = {}
-    for v in vs:
-        peut_vrai = sat(clauses + [{(v, True)}])
-        peut_faux = sat(clauses + [{(v, False)}])
-        if peut_vrai and not peut_faux:
-            forces[v] = True
-        elif peut_faux and not peut_vrai:
-            forces[v] = False
-    return forces
-
-
-def mus(regles):
-    """Ensemble MINIMAL de regles deja contradictoire (algorithme par suppression)."""
-    clauses = [c for r in regles for c in r.clauses]
-    if sat(clauses):
-        return None
-    courant = list(regles)
-    i = 0
-    while i < len(courant):
-        essai = courant[:i] + courant[i + 1:]
-        if not sat([c for r in essai for c in r.clauses]):
-            courant = essai
-        else:
-            i += 1
-    return courant
-
-
-def mss(regles):
-    """Plus grand ensemble satisfiable (glouton) : son complement est une correction."""
-    gardees = []
-    for r in regles:
-        essai = gardees + [r]
-        if sat([c for x in essai for c in x.clauses]):
-            gardees = essai
-    return gardees
-
-
-def msc(regles):
-    """Ensemble MINIMAL de regles a retirer pour rendre la base coherente."""
-    gardees = mss(regles)
-    return [r for r in regles if r not in gardees]
-
-
-class Regle:
-    def __init__(self, ident, texte, clauses):
-        self.ident = ident
-        self.texte = texte
-        self.clauses = clauses
-
-    def __repr__(self):
-        return f'R{self.ident}: {self.texte}'
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from socle import sat, gel, mus, msc, variables, Regle  # noqa: E402
 
 
 def si(premisse, conclusion, ident, texte=None):

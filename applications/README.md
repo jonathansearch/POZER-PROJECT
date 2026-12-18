@@ -24,12 +24,12 @@ applications/
 | application | section | ce que la langue apporte | état |
 |---|---|---|---|
 | **règles métier** | contraintes d'entreprise | **MUS ≈ 4 règles** (la contradiction est locale) · bord à `δ ≈ 1,5` · MSC | ✅ prototype |
+| **dépendances** | contraintes logicielles | **formule exacte** `P = 1 − (1/V)^(R−1)` · MUS = 2 · la panne vient de la **structure** | ✅ prototype |
 
 ### Prévu
 
 | application | section | ce que la langue devrait apporter |
 |---|---|---|
-| **dépendances** | contraintes logicielles | bord d'impossibilité · **sous-ensemble conflictuel minimal** |
 | **tests combinatoires** | contraintes industrielles | triangles = contraintes · couverture `t-wise` minimale |
 
 ## Pourquoi ces applications et pas d'autres
