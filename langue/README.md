@@ -182,6 +182,28 @@ ligne sur six**. **La langue est plus large que chacune.**
 
 ---
 
+## 5 bis. Le moteur
+
+`langue/moteur.py` implémente **les objets eux-mêmes** — pas un encodage :
+
+| objet | dans le moteur |
+|---|---|
+| `T` | trois pôles, chacun portant une valeur |
+| **transfert** | `T.transfert(i, j, q)` — la somme est conservée, vérifiée par assertion |
+| **demi-rotation** | `T.demi_rotation(mode)` — trois candidats, et **l'exemple 2,2,2 → 1,1,1 tranche** |
+| **hyper-triangle** | `HyperTriangle(pole, niveau, valeurs)` |
+| **couche / inversion** | `Couche.inversion()` — rend aussi **ce qui a été perdu** |
+| **centre `𝟙`** | `Centre.recoit(valeur)` |
+
+**Deux résultats du moteur, à retenir :**
+
+1. **L'exemple `2,2,2 → 1,1,1` élimine deux des trois candidats.** Seule la **moitié** le reproduit.
+   Ce n'est plus `[OUVERT]` : **sa propre donnée tranche.**
+2. **Mais une tension apparaît** : deux moitiés donnent des **quarts**, donc on ne revient jamais
+   aux entiers — alors que Jonathan dit que deux demi-rotations composent une **nouvelle
+   structure**. **Soit la demi-rotation n'est pas la moitié, soit la composition n'est pas deux
+   moitiés à la suite.** La tension est précise, et elle est ouverte.
+
 ## 6. Les règles de travail
 
 Reprises de la feuille de route de Jonathan :
@@ -202,8 +224,8 @@ Reprises de la feuille de route de Jonathan :
 
 | question | état |
 |---|---|
-| où commence et où finit une demi-rotation | **ouvert** — à préciser avec Jonathan |
-| comment deux demi-rotations se composent | **ouvert** |
+| où commence et où finit une demi-rotation | **partiellement tranché** : l'exemple `2,2,2 → 1,1,1` impose la **moitié** |
+| comment deux demi-rotations se composent | **ouvert** — et en tension avec la moitié (deux moitiés font des quarts) |
 | ce qu'une couche contient, ce qui distingue les échelles | **ouvert** |
 | ce que l'on conserve en mémoire quand on retire une couche | **ouvert** |
 | ce que `𝟙` fait concrètement dans le calcul | **ouvert** |

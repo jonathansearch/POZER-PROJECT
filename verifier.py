@@ -13,7 +13,7 @@ import sys
 import time
 
 RACINE = pathlib.Path(__file__).resolve().parent
-DOSSIERS = ['jeux', 'applications']
+DOSSIERS = ['langue', 'jeux', 'applications']
 DELAI = 300
 
 
@@ -26,10 +26,13 @@ def cibles(filtre=None):
         if not base.is_dir():
             continue
         for d in sorted(base.iterdir()):
-            if not d.is_dir() or d.name.startswith(('.', '__')):
+            if d.name.startswith(('.', '__')):
                 continue
-            for f in sorted(d.glob('*.py')):
-                out.append(f)
+            if d.is_dir():
+                for f in sorted(d.glob('*.py')):
+                    out.append(f)
+            elif d.suffix == '.py':
+                out.append(d)
     return out
 
 
