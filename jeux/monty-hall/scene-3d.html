@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>RATISS — Monty Hall</title>
+<style>
+  html,body{margin:0;padding:0;background:#05060a;overflow:hidden;
+            font-family:ui-monospace,Menlo,Consolas,monospace;color:#e8eaf2;
+            -webkit-font-smoothing:antialiased}
+  #c{display:block}
+  #ui{position:fixed;bottom:0;left:0;right:0;padding:16px;display:flex;gap:10px;
+      justify-content:center;flex-wrap:wrap;z-index:10;
+      background:linear-gradient(transparent,#05060a 60%)}
+  button{background:#11141f;color:#cfd5e8;border:1px solid #262b3d;border-radius:10px;
+         padding:11px 16px;font:inherit;font-size:13px;cursor:pointer}
+  button:hover{background:#1a1f2e;border-color:#3a4160}
+  button.on{background:#2b1d3d;border-color:#a855f7;color:#ead5ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <button id="bMode">mode : TRANSFERT</button>
+  <button id="bRejouer">↻ rejouer</button>
+  <button id="bSim">▶ 10 000 parties</button>
+</div>
+<script>
+"use strict";
+const cv = document.getElementById('c');
+const g = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, F = 1600;
+
+/* ---------- CAMERA ---------- */
+let camY = 2.0, camZ = 9.2, cp = 1, sp = 0, PITCH = 0;
+function majCamera() {
+  PITCH = Math.atan2(camY - 0.9, camZ);
+  cp = Math.cos(PITCH); sp = Math.sin(PITCH);
+}
+function redim() {
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * DPR; cv.height = H * DPR;
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  F = Math.min(W * 1.02, H * 1.78);
+}
+addEventListener('resize', redim); redim(); majCamera();
+
+function P(p) {
+  const dx = p[0], dy = p[1] - camY, dz = p[2] - camZ;
+  const y1 = dy * cp - dz * sp;
+  const z1 = dy * sp + dz * cp;
+  const zc = -z1;
+  if (zc < 0.3) return null;
+  return { x: W / 2 + F * dx / zc, y: H * 0.555 - F * y1 / zc, z: zc, s: F / zc };
+}
+
+/* ---------- SCENE ---------- */
+const X = [-2.0, 0, 2.0];
+const LW = 1.26, LH = 1.95, EP = 0.15;
+const Y_ORBE = 2.45;
+let mode = 'transfert';
+let t0 = performance.now(), PAUSE = false, TFIGE = 0;
+const PR = new URLSearchParams(location.search);
+if (PR.get('mode') === 'demi') mode = 'demi';
+if (PR.has('pause')) { PAUSE = true; TFIGE = parseFloat(PR.get('t')) || 0; }
+if (parseFloat(PR.get('t'))) t0 = performance.now() - (parseFloat(PR.get('t')) || 0);
+
+const PH = [0, 1100, 2500, 3600, 5000, 6400, 9200, 1e9];
+const NOM = ['entree', 'apparition', 'choix', 'groupe', 'ouverture', 'flux', 'verdict'];
+function phase(t) { for (let i = 0; i < PH.length - 1; i++) if (t < PH[i + 1]) return i; return 6; }
+function borne(u) { return u < 0 ? 0 : u > 1 ? 1 : u; }
+function aise(u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
+function lisse(a, b, t) { return a + (b - a) * borne((t - a) / (b - a)); }
+
+/* masses */
+function masses(t) {
+  const ph = phase(t);
+  const m = [1/3, 1/3, 1/3];
+  if (ph < 5) return m;
+  const e = aise(borne((t - PH[5]) / (PH[6] - PH[5])));
+  if (mode === 'transfert') { m[0] = 1/3; m[1] = 1/3 + e / 3; m[2] = (1 - e) / 3; }
+  else { m[0] = 1/3 + e / 6; m[1] = 1/3 + e / 6; m[2] = (1 - e) / 3; }
+  return m;
+}
+
+/* ---------- DESSIN DE BASE ---------- */
+function quad(pts, fill, stroke, lw) {
+  const q = pts.map(P);
+  if (q.some(p => !p)) return;
+  g.beginPath(); g.moveTo(q[0].x, q[0].y);
+  for (let i = 1; i < q.length; i++) g.lineTo(q[i].x, q[i].y);
+  g.closePath();
+  if (fill) { g.fillStyle = fill; g.fill(); }
+  if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw || 1.5; g.stroke(); }
+}
+
+function mur() {
+  const a = P([-8, 0, -1.25]), b = P([8, 0, -1.25]);
+  const c = P([8, 4.6, -1.25]), d = P([-8, 4.6, -1.25]);
+  if (!a || !b || !c || !d) return;
+  const grad = g.createLinearGradient(0, d.y, 0, a.y);
+  grad.addColorStop(0, 'rgba(20,25,42,.9)');
+  grad.addColorStop(0.55, 'rgba(15,19,32,.92)');
+  grad.addColorStop(1, 'rgba(9,11,18,.95)');
+  g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y);
+  g.lineTo(c.x, c.y); g.lineTo(d.x, d.y); g.closePath();
+  g.fillStyle = grad; g.fill();
+}
+
+function sol() {
+  const grad = g.createLinearGradient(0, H * 0.52, 0, H);
+  grad.addColorStop(0, 'rgba(18,22,36,0)');
+  grad.addColorStop(1, 'rgba(24,30,52,.55)');
+  g.fillStyle = grad; g.fillRect(0, H * 0.52, W, H * 0.48);
+  g.lineWidth = 1;
+  for (let z = -7; z <= 1.5; z += 1) {
+    const a = P([-7, 0, z]), b = P([7, 0, z]);
+    if (!a || !b) continue;
+    g.strokeStyle = 'rgba(90,108,170,' + (0.42 - Math.abs(z) * 0.03) + ')';
+    g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+  }
+  for (let x = -7; x <= 7; x += 1) {
+    const a = P([x, 0, -7]), b = P([x, 0, 1.5]);
+    if (!a || !b) continue;
+    g.strokeStyle = 'rgba(90,108,170,.26)';
+    g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+  }
+}
+
+/* ---------- OBJETS DERRIERE LES PORTES ---------- */
+function voiture(cx, cy, s) {
+  g.save(); g.translate(cx, cy); g.scale(s, s);
+  g.fillStyle = '#f0b429';
+  g.beginPath();
+  g.moveTo(-34, 8); g.lineTo(-30, -6); g.lineTo(-14, -10); g.lineTo(-4, -22);
+  g.lineTo(16, -22); g.lineTo(26, -8); g.lineTo(34, -4); g.lineTo(34, 8);
+  g.closePath(); g.fill();
+  g.fillStyle = '#1b2233';
+  g.beginPath(); g.moveTo(-9, -20); g.lineTo(2, -20); g.lineTo(2, -10); g.lineTo(-13, -10);
+  g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(5, -20); g.lineTo(14, -20); g.lineTo(21, -10); g.lineTo(5, -10);
+  g.closePath(); g.fill();
+  g.fillStyle = '#e8eaf2';
+  g.beginPath(); g.arc(-19, 9, 8, 0, 6.29); g.fill();
+  g.beginPath(); g.arc(21, 9, 8, 0, 6.29); g.fill();
+  g.fillStyle = '#2a3145';
+  g.beginPath(); g.arc(-19, 9, 3.6, 0, 6.29); g.fill();
+  g.beginPath(); g.arc(21, 9, 3.6, 0, 6.29); g.fill();
+  g.restore();
+}
+
+function chevre(cx, cy, s) {
+  g.save(); g.translate(cx, cy); g.scale(s, s);
+  g.fillStyle = '#e8eaf2'; g.strokeStyle = '#e8eaf2';
+  g.lineWidth = 2.4; g.lineCap = 'round';
+  g.beginPath(); g.ellipse(-3, 2, 13, 7.5, 0, 0, 6.29); g.fill();
+  g.beginPath(); g.arc(12, -7, 5, 0, 6.29); g.fill();
+  g.beginPath(); g.moveTo(10, -10); g.quadraticCurveTo(8, -17, 3.5, -18.5); g.stroke();
+  g.beginPath(); g.moveTo(14.5, -10); g.quadraticCurveTo(16.5, -16.5, 20.5, -17.5); g.stroke();
+  for (const dx of [-11, -5, 3, 9]) {
+    g.beginPath(); g.moveTo(dx, 7); g.lineTo(dx + (dx > 0 ? 1.5 : -1.5), 15); g.stroke();
+  }
+  g.beginPath(); g.moveTo(12, -2.5); g.lineTo(11.5, 3); g.stroke();
+  g.beginPath(); g.moveTo(-16, 0); g.quadraticCurveTo(-22, -3, -21, 5); g.stroke();
+  g.restore();
+}
+
+/* ---------- PORTE ---------- */
+function porte(i, t, m) {
+  const ph = phase(t);
+  const x0 = X[i] - LW / 2;
+  const ouvert = (i === 2 && ph >= 4) ? aise(borne((t - PH[4]) / 900)) : 0;
+  const ang = ouvert * 1.50;
+
+  // cadre (creux) : fond sombre
+  quad([[x0, 0, -0.02], [x0 + LW, 0, -0.02], [x0 + LW, LH, -0.02], [x0, LH, -0.02]],
+       'rgba(8,10,17,.96)');
+
+
+  // epaisseur + dessus
+  const dec = (q) => [q[0], q[1], q[2] + EP];
+  const bg = [x0, 0, 0], bd = [x0 + LW * Math.cos(ang), 0, LW * Math.sin(ang)];
+  const hd = [bd[0], LH, bd[2]], hg = [x0, LH, 0];
+  quad([bd, dec(bd), dec(hd), hd], 'rgba(12,15,24,.97)', 'rgba(90,102,150,.45)', 1.2);
+  quad([hg, hd, dec(hd), dec(hg)], 'rgba(38,45,70,.97)', 'rgba(105,118,165,.55)', 1.2);
+
+  // panneau
+  const actif = (i === 0);
+  const bord = actif ? '#a855f7' : 'rgba(96,108,155,.7)';
+  const lw = actif ? 2.6 : 1.5;
+  quad([bg, bd, hd, hg], 'rgba(26,31,48,.97)', bord, lw);
+
+  // moulure interieure
+  const k = 0.11;
+  const mb = [x0 + LW * k, LH * k, -0.03];
+  const md = [x0 + LW * (1 - k) * Math.cos(ang), LH * k, LW * (1 - k) * Math.sin(ang)];
+  const mh = [md[0], LH * (1 - k), md[2]];
+  const mg = [x0 + LW * k, LH * (1 - k), -0.03];
+  quad([mb, md, mh, mg], null, actif ? 'rgba(168,85,247,.32)' : 'rgba(96,108,155,.22)', 1.2);
+
+  // poignee
+  const p = P([x0 + LW * 0.86 * Math.cos(ang), LH * 0.46, LW * 0.86 * Math.sin(ang) + 0.03]);
+  if (p) {
+    g.fillStyle = actif ? '#d8b4fe' : 'rgba(190,200,230,.75)';
+    g.beginPath(); g.arc(p.x, p.y, Math.max(2, p.s * 0.022), 0, 6.29); g.fill();
+  }
+
+  // lettre
+  const l = (ouvert > 0.28) ? null : P([X[i], LH * 0.74, 0.02]);
+  if (l) {
+    g.fillStyle = actif ? 'rgba(216,180,254,.95)' : 'rgba(150,162,200,.75)';
+    g.font = '700 ' + Math.max(12, l.s * 0.035) + 'px ui-monospace,monospace';
+    g.textAlign = 'center';
+    g.fillText(['A', 'B', 'C'][i], l.x, l.y);
+  }
+
+  // REVELATION : le contenu passe par-dessus la porte ouverte
+  if (ouvert > 0.05) {
+    const c = P([X[i], LH * 0.44, 0.02]);
+    if (c) {
+      g.save();
+      const sc = c.s * 0.0150 * Math.min(1, ouvert * 1.7);
+      g.globalAlpha = Math.min(1, ouvert * 1.7);
+      if (i === 2) chevre(c.x, c.y, sc);
+      else if (i === 0) voiture(c.x, c.y, sc);
+      g.restore();
+    }
+  }
+}
+
+/* ---------- ORBE DE MASSE ---------- */
+function orbe(pos, masse, teinte, alpha, etiquette) {
+  const p = P(pos);
+  if (!p) return;
+  const r = Math.max(6, (0.09 + 0.20 * masse) * p.s);
+  const grad = g.createRadialGradient(p.x - r * .3, p.y - r * .35, r * .08, p.x, p.y, r);
+  grad.addColorStop(0, 'rgba(255,255,255,' + (0.95 * alpha) + ')');
+  grad.addColorStop(0.42, teinte.replace('A', (0.8 * alpha).toFixed(2)));
+  grad.addColorStop(1, teinte.replace('A', '0'));
+  g.fillStyle = grad;
+  g.beginPath(); g.arc(p.x, p.y, r, 0, 6.29); g.fill();
+  if (etiquette) {
+    g.fillStyle = 'rgba(232,234,242,.96)';
+    g.font = '700 ' + Math.max(11, r * 0.62) + 'px ui-monospace,monospace';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(etiquette, p.x, p.y + 1);
+    g.textBaseline = 'alphabetic';
+  }
+}
+
+/* ---------- LE FLUX ---------- */
+let particules = [];
+function flux(t) {
+  const ph = phase(t);
+  if (ph !== 5) { particules = []; return; }
+  const u = borne((t - PH[5]) / (PH[6] - PH[5]));
+  const dep = [X[2], Y_ORBE, 0];
+  const buts = (mode === 'transfert') ? [[X[1], Y_ORBE, 0]] : [[X[0], Y_ORBE, 0], [X[1], Y_ORBE, 0]];
+  const n = 26;
+  for (let k = 0; k < n; k++) {
+    const d = k / n;
+    const uu = borne((u - d * 0.42) / 0.58);
+    if (uu <= 0 || uu >= 1) continue;
+    for (const b of buts) {
+      const x = dep[0] + (b[0] - dep[0]) * uu;
+      const y = dep[1] + Math.sin(Math.PI * uu) * 0.16;
+      orbe([x, y, 0], 0.30, 'rgba(56,189,248,A)', 0.85 * (1 - d * 0.55), null);
+    }
+  }
+}
+
+/* ---------- GROUPE 2/3 ---------- */
+function groupe(t) {
+  const ph = phase(t);
+  if (ph < 3) return;
+  const a = (ph === 3) ? aise(borne((t - PH[3]) / 500))
+                       : 1 - borne((t - PH[4]) / 600) * 0.0;
+  if (a <= 0) return;
+  const x1 = (ph >= 4) ? X[1] : X[1];
+  const x2 = (ph >= 4) ? X[1] : X[2];
+  const y0 = -0.05, y1 = LH + 0.12;
+  const pts = [[x1 - LW / 2 - 0.14, y0, 0.2], [x2 + LW / 2 + 0.14, y0, 0.2],
+               [x2 + LW / 2 + 0.14, y1, 0.2], [x1 - LW / 2 - 0.14, y1, 0.2]].map(P);
+  if (pts.some(p => !p)) return;
+  g.save();
+  g.globalAlpha = a * 0.85;
+  g.strokeStyle = '#38bdf8'; g.lineWidth = 2;
+  g.setLineDash([7, 6]);
+  g.beginPath(); g.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < 4; i++) g.lineTo(pts[i].x, pts[i].y);
+  g.closePath(); g.stroke();
+  g.setLineDash([]);
+  const l = (ph >= 6) ? null : P([(x1 + x2) / 2, -0.34, 0.2]);
+  if (l) {
+    g.fillStyle = '#38bdf8';
+    g.font = '700 ' + Math.max(14, l.s * 0.038) + 'px ui-monospace,monospace';
+    g.textAlign = 'center';
+    g.fillText('2/3', l.x, l.y);
+  }
+  g.restore();
+}
+
+/* ---------- HABILLAGE ---------- */
+function barre(m) {
+  const marge = Math.max(26, W * 0.09), larg = W - 2 * marge, y = H * 0.085;
+  const h = Math.max(11, Math.min(17, H * 0.012));
+  const coul = ['rgba(192,132,252,.95)', 'rgba(56,189,248,.95)', 'rgba(120,130,175,.5)'];
+  let x = marge;
+  for (let i = 0; i < 3; i++) {
+    const w = larg * m[i];
+    g.fillStyle = coul[i]; g.fillRect(x, y, Math.max(0, w - 1.5), h);
+    if (w > 58) {
+      g.fillStyle = i === 2 ? 'rgba(210,216,240,.95)' : 'rgba(8,10,17,.94)';
+      g.font = '700 12px ui-monospace,monospace'; g.textAlign = 'center';
+      g.fillText((100 * m[i]).toFixed(1) + ' %', x + w / 2, y + h - 4);
+    }
+    x += w;
+  }
+  g.strokeStyle = 'rgba(96,108,155,.5)'; g.lineWidth = 1;
+  g.strokeRect(marge - .5, y - .5, larg + 1, h + 1);
+  g.fillStyle = 'rgba(150,160,200,.85)';
+  g.font = '600 12px ui-monospace,monospace'; g.textAlign = 'center';
+  g.fillText('somme = ' + (100 * (m[0] + m[1] + m[2])).toFixed(1) + ' %   ·   elle ne change jamais',
+             W / 2, y - 10);
+}
+
+function titres(t) {
+  const ph = phase(t);
+  const txt = ['', 'trois portes, une voiture, deux chèvres',
+               'vous choisissez A — 1/3',
+               'les deux autres portes valent 2/3',
+               'il ouvre C : une chèvre',
+               mode === 'transfert' ? 'le 1/3 de C part ENTIER sur B'
+                                    : 'le 1/3 de C se PARTAGE en deux',
+               ''][ph];
+  g.textAlign = 'center';
+  g.fillStyle = 'rgba(120,130,175,.95)';
+  g.font = '600 12px ui-monospace,monospace';
+  g.fillText('MONTY HALL', W / 2, 26);
+  if (txt) {
+    g.fillStyle = 'rgba(232,234,242,.92)';
+    g.font = '600 ' + Math.max(13, Math.min(19, W * 0.016)) + 'px ui-monospace,monospace';
+    g.fillText(txt, W / 2, 50);
+  }
+}
+
+function verdict(t, m) {
+  if (phase(t) < 6) return;
+  const a = borne((t - PH[6]) / 450);
+  g.save(); g.globalAlpha = a;
+  const y = H * 0.815;
+  g.textAlign = 'center';
+  g.fillStyle = mode === 'transfert' ? 'rgba(56,189,248,.95)' : 'rgba(168,85,247,.95)';
+  g.font = '700 ' + Math.max(14, Math.min(22, W * 0.019)) + 'px ui-monospace,monospace';
+  g.fillText(mode === 'transfert' ? 'TRANSFERT — l\'animateur sait' : 'DEMI-ROTATION — il ne sait pas',
+             W / 2, y);
+  g.fillStyle = 'rgba(232,234,242,.95)';
+  g.font = '700 ' + Math.max(17, Math.min(30, W * 0.026)) + 'px ui-monospace,monospace';
+  g.fillText('garder ' + (100 * m[0]).toFixed(1) + ' %     ·     changer ' + (100 * m[1]).toFixed(1) + ' %',
+             W / 2, y + Math.max(24, Math.min(38, W * 0.033)));
+  g.restore();
+}
+
+/* ---------- BOUCLE ---------- */
+function dessine(now) {
+  const t = PAUSE ? TFIGE : (now - t0);
+  const ph = phase(t);
+  const m = masses(t);
+
+  // camera : leger travelling avant
+  camZ = lisse(9.3, 8.1, t / 9000);
+  majCamera();
+
+  g.fillStyle = '#05060a'; g.fillRect(0, 0, W, H);
+  mur();
+  sol();
+
+  const ordre = [2, 1, 0];
+  for (const i of ordre) porte(i, t, m);
+  groupe(t);
+  flux(t);
+
+  for (let i = 0; i < 3; i++) {
+    if (i === 2 && ph >= 5 && m[2] < 0.02) continue;
+    if (i === 2 && ph === 5) {
+      const p = P([X[2], Y_ORBE, 0]);
+      if (p) orbe([X[2], Y_ORBE, 0], m[2], 'rgba(192,132,252,A)', 0.5, null);
+      continue;
+    }
+    const et = (100 * m[i]).toFixed(0) + '%';
+    orbe([X[i], Y_ORBE, 0], m[i], 'rgba(192,132,252,A)', 1, et);
+  }
+
+  barre(m);
+  titres(t);
+  verdict(t, m);
+
+  // vignette
+  const vg = g.createRadialGradient(W / 2, H * 0.55, Math.min(W, H) * 0.30,
+                                    W / 2, H * 0.55, Math.max(W, H) * 0.78);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,.55)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+
+  requestAnimationFrame(dessine);
+}
+
+/* ---------- COMMANDES ---------- */
+document.getElementById('bMode').onclick = (e) => {
+  mode = (mode === 'transfert') ? 'demi' : 'transfert';
+  e.target.textContent = 'mode : ' + (mode === 'transfert' ? 'TRANSFERT' : 'DEMI-ROTATION');
+  e.target.classList.toggle('on', mode === 'demi');
+  t0 = performance.now();
+};
+document.getElementById('bRejouer').onclick = () => { t0 = performance.now(); };
+document.getElementById('bSim').onclick = () => { t0 = performance.now(); };
+
+if (mode === 'demi') {
+  const b = document.getElementById('bMode');
+  b.textContent = 'mode : DEMI-ROTATION';
+  b.classList.add('on');
+}
+requestAnimationFrame(dessine);
+</script>
+</body>
+</html>
