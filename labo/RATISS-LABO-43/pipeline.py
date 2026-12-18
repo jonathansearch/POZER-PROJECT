@@ -1,38 +1,19 @@
 #!/usr/bin/env python3
 """Circuit -> Garnet -> QASM 3 verifie.
 
-Trois contraintes de la plateforme, decouvertes a l'essai :
-  1. le QASM doit etre du QASM 3 (pas du 2) ;
-  2. les qubits doivent apparaitre dans l'ordre 0, 1, 2... ;
-  3. la machine ne transpose pas : le circuit doit respecter le couplage.
+Contraintes de la plateforme, decouvertes a l'essai :
+  1. QASM 3 (pas QASM 2) ;
+  2. les indices virtuels SONT les qubits physiques : ne PAS renumeroter ;
+  3. la machine ne transpose pas : transpiler sur Garnet avant l'export.
 
-D'ou : transpiler sur Garnet, puis renumeroter les qubits physiques en 0..k-1
-dans l'ordre d'apparition. Les bits classiques, eux, ne bougent pas.
+L'export d'un circuit transpile produit la syntaxe physique `$N`, acceptee
+par la plateforme.
 """
-import json
-
-from qiskit import QuantumCircuit, QuantumRegister, qasm3, transpile
-
-
-def relabelliser(qc):
-    """Renomme les qubits utilises en 0..k-1, dans l'ordre d'apparition."""
-    ordre = []
-    for instr in qc.data:
-        for q in instr.qubits:
-            i = qc.find_bit(q).index
-            if i not in ordre:
-                ordre.append(i)
-    table = {vieux: neuf for neuf, vieux in enumerate(ordre)}
-    neuf = QuantumCircuit(QuantumRegister(len(ordre), 'q'), *qc.cregs)
-    for instr in qc.data:
-        qs = [neuf.qubits[table[qc.find_bit(q).index]] for q in instr.qubits]
-        cs = [neuf.clbits[qc.find_bit(c).index] for c in instr.clbits]
-        neuf.append(instr.operation, qs, cs)
-    return neuf
+from qiskit import qasm3, transpile
 
 
 def preparer(qc, backend, essais=(0, 1, 2, 3, 4)):
-    """Transpile jusqu'a obtenir un circuit sans SWAP et de profondeur minimale."""
+    """Transpile sur Garnet, sans renumeroter (le couplage doit rester vrai)."""
     meilleur = None
     for graine in essais:
         t = transpile(qc, backend=backend, optimization_level=1,
@@ -44,11 +25,15 @@ def preparer(qc, backend, essais=(0, 1, 2, 3, 4)):
     if meilleur is None:
         meilleur = transpile(qc, backend=backend, optimization_level=1,
                              seed_transpiler=0)
-    return relabelliser(meilleur)
+    return meilleur
+
+
+def en_qasm(qc):
+    return qasm3.dumps(qc)
 
 
 def verifier(qc, attendu, tirs=1024):
-    """Simule le circuit transpile : la chaine attendue doit sortir a 100 %."""
+    """Simule le circuit transpile : la chaine attendue doit sortir seule."""
     from qiskit_aer import AerSimulator
     res = AerSimulator().run(qc, shots=tirs).result().get_counts()
     return res, (max(res, key=res.get) == attendu and len(res) == 1)

@@ -1,0 +1,19 @@
+{
+  "job_id": "e851e600-85ac-4f97-9529-034b718aa689",
+  "nom": "RATISS retour_0_0",
+  "statut": "Completed",
+  "plan": "Public Plan",
+  "priorite": "Standard Queue",
+  "cout": 2,
+  "solde_avant": 75,
+  "solde_apres": 73,
+  "sortie": {
+    "1000": 20,
+    "1001": 6,
+    "0000": 934,
+    "0001": 17,
+    "0010": 5,
+    "0100": 25,
+    "0110": 17
+  }
+}

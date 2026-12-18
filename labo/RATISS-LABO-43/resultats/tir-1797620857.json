@@ -1,0 +1,19 @@
+{
+  "job_id": "2790fc08-78ab-44ac-a90d-87928e813a83",
+  "nom": "RATISS convention",
+  "statut": "Completed",
+  "plan": "Public Plan",
+  "priorite": "Standard Queue",
+  "cout": 2,
+  "solde_avant": 83,
+  "solde_apres": 81,
+  "sortie": {
+    "1000": 964,
+    "1001": 5,
+    "1010": 3,
+    "1100": 8,
+    "1101": 1,
+    "0000": 42,
+    "0100": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "job_id": "d931d57b-f5c6-44f5-9143-229b3cf1ffc2",
+  "nom": "RATISS aller_1_0",
+  "statut": "Completed",
+  "plan": "Public Plan",
+  "priorite": "Standard Queue",
+  "cout": 2,
+  "solde_avant": 69,
+  "solde_apres": 67,
+  "sortie": {
+    "1011": 4,
+    "1100": 3,
+    "1101": 8,
+    "1110": 1,
+    "1111": 4,
+    "0000": 11,
+    "0001": 40,
+    "0010": 1,
+    "0011": 2,
+    "0100": 31,
+    "0101": 902,
+    "0110": 5,
+    "0111": 12
+  }
+}

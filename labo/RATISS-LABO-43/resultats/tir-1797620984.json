@@ -1,0 +1,24 @@
+{
+  "job_id": "ac1352ef-e33c-48a4-9323-ccb1894343e2",
+  "nom": "RATISS aller 1+1",
+  "statut": "Completed",
+  "plan": "Public Plan",
+  "priorite": "Standard Queue",
+  "cout": 2,
+  "solde_avant": 81,
+  "solde_apres": 79,
+  "sortie": {
+    "1000": 5,
+    "1001": 25,
+    "1010": 14,
+    "1011": 879,
+    "1101": 1,
+    "1111": 10,
+    "0000": 2,
+    "0001": 8,
+    "0010": 9,
+    "0011": 27,
+    "0101": 28,
+    "0110": 16
+  }
+}
