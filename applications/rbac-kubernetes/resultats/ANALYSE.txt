@@ -1,0 +1,64 @@
+ANALYSE RBAC : dashboard-recommended.yaml
+==================================================
+1 role(s), 2 liaison(s), 1 sujet(s)
+
+SUJETS ET PERMISSIONS :
+  ServiceAccount:kubernetes-dashboard/kubernetes-dashboard
+      via kubernetes-dashboard : metrics.k8s.io:pods/nodes [get/list/watch]
+      via kubernetes-dashboard : metrics.k8s.io:pods/nodes [get/list/watch]
+
+PERMISSIONS DANGEREUSES : aucune.
+
+Verdict : ce manifeste est correctement restreint.
+
+
+ANALYSE RBAC : base-rbac.yaml
+==================================================
+2 role(s), 3 liaison(s), 1 sujet(s)
+
+SUJETS ET PERMISSIONS :
+  ServiceAccount:kube-system/metrics-server
+      via system:metrics-server : core:nodes/metrics [get]
+      via system:metrics-server : core:pods/nodes [get/list/watch]
+
+PERMISSIONS DANGEREUSES : aucune.
+
+Verdict : ce manifeste est correctement restreint.
+
+
+ANALYSE RBAC : standard-cluster-role.yaml
+==================================================
+1 role(s), 0 liaison(s), 0 sujet(s)
+
+Aucune liaison : rien a analyser.
+
+
+ANALYSE RBAC : exemple-fautif.yaml
+==================================================
+2 role(s), 3 liaison(s), 2 sujet(s)
+
+SUJETS ET PERMISSIONS :
+  ServiceAccount:prod/robot
+      via trop-permissif : *:* [*]
+      via lecteur-secrets : core:secrets [get/list/watch]
+  ServiceAccount:prod/sauvegarde
+      via lecteur-secrets : core:secrets [get/list/watch]
+
+PERMISSIONS DANGEREUSES : 3
+  - ServiceAccount:prod/robot
+      *:* [*]   <-- verbe *
+      via la liaison trop-permissif -> trop-permissif
+      retirer la liaison : affecte 1 sujet
+      retirer la regle du role : affecte 1 sujet(s)
+  - ServiceAccount:prod/robot
+      core:secrets [get/list/watch]   <-- lecture de secrets
+      via la liaison lecteur-secrets -> lecteur-secrets
+      retirer la liaison : affecte 1 sujet
+      retirer la regle du role : affecte 2 sujet(s)
+  - ServiceAccount:prod/sauvegarde
+      core:secrets [get/list/watch]   <-- lecture de secrets
+      via la liaison lecteur-secrets -> lecteur-secrets
+      retirer la liaison : affecte 1 sujet
+      retirer la regle du role : affecte 2 sujet(s)
+
+

@@ -1,0 +1,48 @@
+# FIXTURE DE TEST — ce n'est PAS un fichier reel. Il est ecrit pour verifier que
+# l'analyseur detecte bien une sur-permission. Ne pas deployer.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: trop-permissif
+rules:
+  - apiGroups: ["*"]
+    resources: ["*"]
+    verbs: ["*"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: lecteur-secrets
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: trop-permissif
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: trop-permissif
+subjects:
+  - kind: ServiceAccount
+    name: robot
+    namespace: prod
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: lecteur-secrets
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: lecteur-secrets
+subjects:
+  - kind: ServiceAccount
+    name: robot
+    namespace: prod
+  - kind: ServiceAccount
+    name: sauvegarde
+    namespace: prod

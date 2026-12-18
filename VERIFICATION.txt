@@ -1,21 +1,22 @@
-=== verification de 17 modules ===
+=== verification de 18 modules ===
 
   OK    jeux/kakuro/kakuro.py                               0.0s
   OK    jeux/kakuro/mesure.py                               0.0s
   OK    jeux/logigramme/logigramme.py                       0.0s
   OK    jeux/logigramme/mesure.py                           0.3s
   OK    jeux/mastermind/mastermind.py                       0.8s
-  OK    jeux/mastermind/mesure.py                          25.9s
+  OK    jeux/mastermind/mesure.py                          25.8s
   OK    jeux/sudoku/cout.py                                19.5s
-  OK    jeux/sudoku/distribution.py                        20.2s
-  OK    jeux/sudoku/genere_cible.py                        26.3s
+  OK    jeux/sudoku/distribution.py                        20.5s
+  OK    jeux/sudoku/genere_cible.py                        26.4s
   OK    jeux/sudoku/mesure.py                               2.8s
   OK    jeux/sudoku/sudoku.py                               0.1s
   OK    applications/dependances/dependances.py             0.0s
   OK    applications/dependances/mesure.py                  0.1s
-  OK    applications/regles-metier/base_iam.py             27.2s
+  OK    applications/rbac-kubernetes/rbac.py                0.0s
+  OK    applications/regles-metier/base_iam.py             28.0s
   OK    applications/regles-metier/mesure.py                0.1s
   OK    applications/regles-metier/regles.py                0.0s
   OK    applications/tests-twise/twise.py                   0.6s
 
-17/17 modules OK en 124s
+18/18 modules OK en 125s

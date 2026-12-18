@@ -25,6 +25,7 @@ applications/
 |---|---|---|---|
 | **règles métier** | contraintes d'entreprise | **MUS ≈ 4 règles** (la contradiction est locale) · bord à `δ ≈ 1,5` · MSC | ✅ prototype |
 | **dépendances** | contraintes logicielles | **formule exacte** `P = 1 − (1/V)^(R−1)` · MUS = 2 · la panne vient de la **structure** | ✅ prototype |
+| **RBAC Kubernetes** | contrôle d'accès | **pas de bord** (monotone) · **révocation minimale** · **0 faux positif** sur 3 vrais manifestes | ✅ prototype |
 | **tests `t-wise`** | contraintes industrielles | `20` tests au lieu de `59 049` (**2 952×**) · glouton à `≈ 1,9×` du plancher · **`t=3` = couvrir les triangles** | ✅ prototype |
 
 ### Prévu
