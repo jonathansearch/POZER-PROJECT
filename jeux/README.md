@@ -1,4 +1,9 @@
-# Les jeux — une niche, un dossier
+# Les jeux — **une section de RATISS**, pas la langue
+
+> Rappel : RATISS est une langue **sectionnelle** (voir `../langue/README.md`).
+> Ce dossier est **une** section : celle où les points sont des **candidats d'une grille**.
+> La langue est plus large — la section binaire, les quantités, la géométrie, la topologie et le
+> coût sont ailleurs, et ils sont tout aussi réels.
 
 ## La convention
 

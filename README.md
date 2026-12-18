@@ -1,46 +1,82 @@
 # RATISS
 
-**Une langue mathématique pour les couches de contraintes — et ce qu'elle produit.**
+**Une langue pour décrire des structures liées — et ce qu'elle produit dans chaque section.**
+
+**Auteur de la vision : Jonathan Evina.**
 
 ---
 
-## Qu'est-ce que RATISS ?
+## Ce qu'est RATISS
 
-Une langue qui décrit les systèmes de contraintes avec des objets simples :
+Une langue pour décrire des **structures liées** : des éléments qui échangent des valeurs, forment
+des niveaux, et se reconstruisent. Elle ne regarde pas des nombres séparés — elle regarde **la
+façon dont des éléments sont liés**, et ce que la structure permet de voir d'un problème **dans son
+ensemble**.
 
-| objet | définition |
-|---|---|
-| **point** | une variable à deux polarités |
-| **triangle** | une contrainte sur trois points |
-| **couche** | une famille de triangles |
-| **épaisseur** `δ = m/n` | le seul paramètre |
-| **transfert** | retourner la polarité d'un point |
-| **gel** | les points forcés, quelle que soit la solution |
-| **grappe** | un bassin de l'espace des solutions |
-| **deux bords** | l'impossibilité, et la viscosité |
+Graphes, transformations, topologie sont des outils existants avec lesquels la langue **dialogue**.
+L'apport n'est pas de les remplacer : c'est la **manière de les organiser**, et les **questions**
+qu'elle leur fait porter.
 
-> **La langue ne résout pas. Elle situe.** Elle dit où un problème se trouve par rapport à ses
-> bords, ce qui est forcé, et ce qui reste à chercher.
+## Le principe sectionnel — la règle la plus importante
 
----
+> **« Les points dessinés ne sont pas des points universels. Dans une section particulière du
+> calcul, ils peuvent être des commandes ou des abscisses sur une droite, et définir un lien
+> précis. Leur signification doit être donnée dans cette section. »**
+> — Jonathan Evina
+
+**Un point n'a pas de sens en soi : c'est la section de calcul qui le lui donne.**
+
+Conséquence directe, et c'est une faute déjà commise dans ce dépôt : **décrire une section, ce
+n'est pas décrire la langue.** Un document qui ne parle que de la section binaire (vrai/faux)
+produit une **spécification sectorielle**, pas RATISS.
+
+## Les sections de calcul
+
+| section | ce que sont les points | ce qui y a été calculé | statut |
+|---|---|---|---|
+| **binaire / couche** | polarités (vrai/faux) | triangles = contraintes, espace des solutions, gel, grappes, **les deux bords** | `[CALCULÉ]` ; les invariants de difficulté sont `[RÉFUTÉ]` |
+| **quantités** | valeurs additives | transferts (somme conservée), pgcd, demi-rotation | `[CALCULÉ]` — `2 250` transferts |
+| **géométrie** | polygones exacts | remplissage, indice, unités, graphe multiplicatif | `[CALCULÉ]` |
+| **topologie** | sommets de complexes | persistance, `β₀ β₁ β₂`, Euler, contractilité | `[CALCULÉ]` |
+| **coût** | villes, distances | le voyageur à 4 villes, les trois circuits exacts | `[CALCULÉ]` — **la méthode ne résout pas** |
+| **jeux** | candidats d'une grille | sudoku : le **gel** mesure la difficulté (`ρ = −0,999`) | `[CALCULÉ]` |
+
+> **Les jeux sont une ligne sur six. La section binaire est une ligne sur six. La langue est plus
+> large que chacune.**
 
 ## L'arborescence
 
 ```text
 ratiss/
-├── dictionnaire/     le grand dictionnaire — 13 livres, ~3 000 lignes
-├── livre/            le livre de recherche — 38 campagnes, ~19 000 lignes
-├── jeux/             une niche = un dossier ; chaque jeu a son code séparé
-│   └── sudoku/       générateur à difficulté mesurée (premier jeu)
+├── langue/           LA LANGUE — ce qu'elle est, ses briques, ses sections
+│   ├── README.md             la spécification totale
+│   └── VISION-ROTATIONNELLE.md   le document de Jonathan, verbatim
+├── dictionnaire/     le dictionnaire, rangé par concept (13 livres)
+├── livre/            le livre de recherche (38 campagnes)
+├── jeux/             LA SECTION JEUX — un jeu = un dossier, code autonome
+│   └── sudoku/
 └── labo/             l'archive des campagnes (protocoles, résultats, fiches)
 ```
 
+### `langue/` — à lire en premier
+
+La langue elle-même. Ses **briques** :
+
+| brique | ce qu'elle fait |
+|---|---|
+| **le triangle `T`** | trois éléments reliés, chacun portant une valeur |
+| **la rotation simple** | une valeur circule ; **la somme ne change pas** |
+| **la demi-rotation** | un mouvement partiel ; deux peuvent se composer |
+| **les hyper-triangles** | des structures en couches, attachées aux éléments |
+| **l'inversion** | retirer une couche pour déconstruire |
+| **le centre `𝟙`** | un nœud de coordination proposé (hypothèse de travail) |
+
+Et ses **questions** : le voyageur, les arbres algébriques, la parité et `PPA`, la persistance.
+
 ### `dictionnaire/`
 
-`RATISS-GRAND-DICTIONNAIRE.md` — **le document à lire en premier**.
-
-13 livres, 167 sections, 60 définitions, 16 études de cas, 20 exercices corrigés. Chaque entrée
-porte une **étiquette de statut** :
+`RATISS-GRAND-DICTIONNAIRE.md` — 13 livres, 167 sections, 60 définitions, 16 études de cas,
+20 exercices corrigés. Chaque entrée porte une **étiquette de statut** :
 
 | étiquette | sens |
 |---|---|
@@ -51,27 +87,20 @@ porte une **étiquette de statut** :
 | `[RÉFUTÉ]` | faux, erreur conservée |
 | `[RÉTRACTÉ]` | annoncé puis démenti |
 
-**Règle du livre : aucune phrase sans étiquette.**
-
 ### `livre/`
 
-`RATISS-LANGAGE-GRAND-LIVRE.md` — le journal de recherche complet : 38 campagnes, leurs protocoles,
-leurs échecs conservés, et les réfutations. C'est la **mémoire** du projet, pas son mode d'emploi.
+Le journal de recherche : 38 campagnes, leurs protocoles, leurs échecs conservés, leurs
+réfutations. **La mémoire du projet**, pas son mode d'emploi.
 
-### `jeux/`
+### `jeux/` — une section
 
-Chaque **niche** a son dossier. Chaque jeu a **son propre code**, sans dépendance entre jeux.
-
-Voir `jeux/README.md` pour l'index et la convention d'ajout.
+Chaque jeu a son dossier et son code autonome. Voir `jeux/README.md`.
 
 ### `labo/`
 
-L'archive brute : 36 dossiers de campagne (`RATISS-LABO-03` … `-41`), avec le protocole, les
-empreintes `sha256`, les résultats et les fiches. Tout est rejouable.
+L'archive brute : 36 dossiers de campagne, avec empreintes `sha256`, résultats et fiches.
 
----
-
-## L'état du projet, sans embellissement
+## L'état, sans embellissement
 
 | objet | statut |
 |---|---|
@@ -80,47 +109,34 @@ empreintes `sha256`, les résultats et les fiches. Tout est rejouable.
 | registre de compression `ρ` | `[CALCULÉ]` |
 | parité et coût | `[CALCULÉ]` |
 | **les deux bords** | `[CALCULÉ]` — deux protocoles |
-| catalogue, absence de grain | `[CALCULÉ]` |
+| **le gel mesure la difficulté (sudoku)** | `[CALCULÉ]` — `ρ = −0,999` |
 | **le pont `W ≤ 2^k`** | **`[RÉFUTÉ]`** |
-| tout invariant de difficulté | `[RÉFUTÉ]` |
+| tout invariant de difficulté de la section binaire | `[RÉFUTÉ]` |
 
-**Le pont est faux** : un arbre à 4 feuilles peut avoir `C(n,2)` composantes. C'est un théorème
-négatif, avec un contre-exemple de trois lignes (voir `dictionnaire/`, Livre IV.1).
+## Ce qui reste ouvert, et c'est le cœur
 
----
-
-## Ce qui marche déjà
-
-### Sudoku — `jeux/sudoku/`
-
-Un sudoku est **une couche**. Le **gel** — les cellules forcées sans recherche — mesure la
-difficulté :
-
-| résultat | valeur |
+| question | état |
 |---|---|
-| corrélation gel ↔ difficulté | **`ρ = −0,999`** |
-| `gel = 1,000` | **0** branchement (résolu par propagation) |
-| `gel ≈ 0,40` | 6 branchements et plus |
-| **nombre d'indices** | **ne prédit rien** (24,2 vs 24,5) |
-
-> **La mesure utilisée partout est la mauvaise. La bonne est gratuite.**
-
----
+| où commence et où finit une demi-rotation | **ouvert** |
+| comment deux demi-rotations se composent | **ouvert** |
+| ce qu'une couche contient ; ce que « dimension » veut dire | **ouvert** |
+| ce qu'on conserve en mémoire quand on retire une couche | **ouvert** |
+| ce que `𝟙` fait concrètement dans le calcul | **ouvert** |
+| **la règle qui associe les hyper-triangles aux distances du voyageur** | **ouvert — premier objectif** |
 
 ## Démarrage rapide
 
 ```bash
-cd jeux/sudoku
-python3 sudoku.py            # une grille + un puzzle généré
-python3 mesure.py 120        # campagne : le gel suit-il la difficulté ?
-python3 distribution.py 150  # où sont les puzzles durs ?
+# lire la langue
+cat langue/README.md
+
+# la section jeux
+cd jeux/sudoku && python3 sudoku.py
 ```
 
 ---
 
-## Licence et paternité
-
-Travail de **Jonathan Evina** — RATISS Labs.
-La langue, les objets (point, polarité, triangle, couche, épaisseur, transfert, gel, grappes, les
-deux bords) et le dictionnaire sont de lui. Les campagnes de calcul et les réfutations sont dans
-`labo/` et `livre/`.
+**Licence et paternité.** La vision, les objets (point, polarité, triangle, couche, transfert,
+demi-rotation, hyper-triangles, centre `𝟙`, les deux bords) et le principe sectionnel sont de
+**Jonathan Evina** — RATISS Labs. Les campagnes de calcul, les mesures et les réfutations sont
+dans `labo/` et `livre/`.
