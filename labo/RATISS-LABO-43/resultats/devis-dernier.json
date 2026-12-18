@@ -1,0 +1,70 @@
+{
+  "preparation_id": "a36f60d0-7cb4-4847-af53-df8016940528",
+  "resultat": {
+    "organization_id": "00970ba8-5e13-445b-b500-2c2e17e506db",
+    "backend_class_id": "40b5402c-0bfc-493b-9b5d-b7481cbade2c",
+    "status": "Completed",
+    "name": "RATISS convention",
+    "input_data_url": "<masque>",
+    "job_category_id": "74ed6692-4e11-4d91-a591-5fb78737cef4",
+    "job_subcategory_id": "63114f66-2fa7-4b4f-b75c-23559ee77e6c",
+    "shots": 1024,
+    "quote": [
+      {
+        "name": "Public Plan",
+        "price": 2,
+        "description": "Free access, public visibility, standard execution",
+        "execution_plan_id": "072f7eb6-574b-4bae-aafa-d3399c4abe7a",
+        "queue_priorities": [
+          {
+            "name": "Standard Queue",
+            "description": "Normal queue position",
+            "price_increase": 0,
+            "queue_priority_id": "0f7b91a3-d1bf-46fb-af9c-55b77fa72bed",
+            "extra": {}
+          },
+          {
+            "name": "Priority Queue",
+            "description": "Move ahead in queue for faster processing",
+            "price_increase": 2,
+            "queue_priority_id": "4ea2b9de-2d20-46d4-b1b5-0b71537a584f",
+            "extra": {}
+          }
+        ],
+        "extra": {}
+      },
+      {
+        "name": "Private Plan",
+        "price": 3,
+        "description": "Hidden execution, priority access, faster processing",
+        "execution_plan_id": "f83fd52f-c691-470f-9521-26b81c4e53bd",
+        "queue_priorities": [
+          {
+            "name": "Standard Queue",
+            "description": "Normal queue position",
+            "price_increase": 0,
+            "queue_priority_id": "0f7b91a3-d1bf-46fb-af9c-55b77fa72bed",
+            "extra": {}
+          },
+          {
+            "name": "Priority Queue",
+            "description": "Move ahead in queue for faster processing",
+            "price_increase": 2,
+            "queue_priority_id": "4ea2b9de-2d20-46d4-b1b5-0b71537a584f",
+            "extra": {}
+          }
+        ],
+        "extra": {}
+      }
+    ],
+    "message": null,
+    "configuration_data": {
+      "shots": 1024
+    },
+    "input_format": "qasm",
+    "processed_data_url": "<masque>",
+    "submitted_with": null,
+    "circuit_view_url": "<masque>",
+    "extra": {}
+  }
+}

@@ -20,7 +20,7 @@ from qiskit.quantum_info import Statevector
 N_QUBITS = 4
 
 
-def _base(a, b, mesurer):
+def _base(a, b):
     qr = QuantumRegister(N_QUBITS, 'q')
     cr = ClassicalRegister(N_QUBITS, 'c')
     qc = QuantumCircuit(qr, cr)
@@ -28,9 +28,7 @@ def _base(a, b, mesurer):
         qc.x(0)
     if b:
         qc.x(1)
-    if mesurer:
-        qc.measure(qr, cr)
-    return qc, qr
+    return qc, qr, cr
 
 
 def _additionneur(qc):
@@ -48,15 +46,19 @@ def _additionneur_inverse(qc):
 
 
 def circuit_aller(a, b, mesurer=False):
-    qc, _ = _base(a, b, mesurer)
+    qc, qr, cr = _base(a, b)
     _additionneur(qc)
+    if mesurer:
+        qc.measure(qr, cr)
     return qc
 
 
 def circuit_aller_retour(a, b, mesurer=False):
-    qc, _ = _base(a, b, mesurer)
+    qc, qr, cr = _base(a, b)
     _additionneur(qc)
     _additionneur_inverse(qc)
+    if mesurer:
+        qc.measure(qr, cr)
     return qc
 
 
