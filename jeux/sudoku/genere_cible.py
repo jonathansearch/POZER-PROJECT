@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Generateur a difficulte CIBLEE : on creuse au maximum, puis on remet des indices
-   jusqu'a atteindre la bande de difficulte demandee."""
+"""Generateur a difficulte CIBLEE, par rejet.
+
+Les puzzles durs sont RARES : on ne les construit pas, on les trie.
+On genere des puzzles minimaux et on garde ceux dont la difficulte tombe dans la bande visee.
+Le taux d'acceptation par bande EST le cout de production.
+"""
 import random
 import sys
 from sudoku import CELLULES, compte, gel, affiche, grille_complete
+from mesure import compte_avec_recherche
 
 
-def branchements(grille, limite=2):
-    from mesure import compte_avec_recherche
-    n, br = compte_avec_recherche(grille, limite)
-    return (n, br)
+BANDES = [
+    ('facile', 0, 0),
+    ('moyen', 1, 2),
+    ('difficile', 3, 5),
+    ('expert', 6, 10 ** 9),
+]
 
 
 def creuse_max(rnd):
@@ -33,72 +40,50 @@ def creuse_max(rnd):
     return g
 
 
-def remonte(g, cible, rnd):
-    """Remet des indices jusqu'a ce que la difficulte descende a la cible."""
-    g = [list(r) for r in g]
-    while True:
-        n, br = branchements(g)
-        if br <= cible:
-            return g, br
-        vides = [cel for cel in CELLULES if g[cel[0]][cel[1]] == 0]
-        if not vides:
-            return g, br
-        rnd.shuffle(vides)
-        meilleur = None
-        for cel in vides[:12]:
-            # valeur de la solution unique
-            gg = [list(r) for r in g]
-            sol = resout(gg)
-            if sol is None:
-                continue
-            gg[cel[0]][cel[1]] = sol[cel]
-            n2, br2 = branchements(gg)
-            if n2 != 1:
-                continue
-            if meilleur is None or br2 < meilleur[0]:
-                meilleur = (br2, cel, sol[cel])
-        if meilleur is None:
-            return g, br
-        _, cel, v = meilleur
-        g[cel[0]][cel[1]] = v
+def bande_de(br):
+    for nom, lo, hi in BANDES:
+        if lo <= br <= hi:
+            return nom
+    return 'expert'
 
 
-def resout(g):
-    from sudoku import candidats, propage
-    grille = [list(r) for r in g]
-
-    def rec(grille):
-        cand = candidats(grille)
-        cand, _, contra = propage(cand)
-        if contra:
-            return None
-        if all(cand[cel] & (cand[cel] - 1) == 0 for cel in CELLULES):
-            return {cel: cand[cel].bit_length() for cel in CELLULES}
-        cel = min((c for c in CELLULES if cand[c] & (cand[c] - 1)),
-                  key=lambda c: bin(cand[c]).count('1'))
-        for val in range(1, 10):
-            if cand[cel] & (1 << (val - 1)):
-                gg = [list(r) for r in grille]
-                gg[cel[0]][cel[1]] = val
-                r = rec(gg)
-                if r:
-                    return r
-        return None
-
-    return rec(grille)
+def genere_cible(rnd, cible, essais_max=400):
+    """Rejette jusqu'a trouver un puzzle dans la bande `cible`. Rend (puzzle, essais utilises)."""
+    lo = hi = None
+    for nom, a, b in BANDES:
+        if nom == cible:
+            lo, hi = a, b
+    for k in range(1, essais_max + 1):
+        g = creuse_max(rnd)
+        n, br = compte_avec_recherche(g, limite=2)
+        if n == 1 and lo <= br <= hi:
+            return g, k
+    return None, essais_max
 
 
 def main():
     rnd = random.Random(int(sys.argv[1]) if len(sys.argv) > 1 else 20261216)
-    cibles = [0, 1, 2, 3, 5]
-    print('=== ratiss-puzzles : generateur a difficulte ciblee ===\n')
-    for cible in cibles:
-        g = creuse_max(rnd)
-        g, br = remonte(g, cible, rnd)
+    if len(sys.argv) > 2 and sys.argv[2] in [b[0] for b in BANDES]:
+        g, k = genere_cible(rnd, sys.argv[2])
+        if g is None:
+            print(f'aucun puzzle trouve pour la bande {sys.argv[2]}')
+            return
+        n, br = compte_avec_recherche(g, limite=2)
         indices = sum(1 for cel in CELLULES if g[cel[0]][cel[1]])
-        n, br2 = branchements(g)
-        print(f'--- cible {cible} : obtenu {br2} branchement(s), {indices} indices, '
-              f'gel {gel(g):.3f}, unicite {"OK" if n == 1 else "ECHEC"} ---')
+        print(affiche(g))
+        print(f'\nbande {sys.argv[2]} | {indices} indices | gel {gel(g):.3f} | '
+              f'{br} branchements | trouve en {k} essai(s)')
+        return
+    print('=== ratiss-puzzles : generateur a difficulte ciblee ===\n')
+    for nom, lo, hi in BANDES:
+        g, k = genere_cible(rnd, nom)
+        if g is None:
+            print(f'--- {nom} : introuvable en {k} essais')
+            continue
+        n, br = compte_avec_recherche(g, limite=2)
+        indices = sum(1 for cel in CELLULES if g[cel[0]][cel[1]])
+        print(f'--- {nom} : {br} branchement(s), {indices} indices, gel {gel(g):.3f}, '
+              f'trouve en {k} essai(s) ---')
         print(affiche(g))
         print()
 

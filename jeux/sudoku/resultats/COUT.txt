@@ -1,0 +1,11 @@
+200 puzzles minimaux generes
+
+bande       | part   | 1 sur  | gel moyen | indices moyens
+------------+--------+--------+-----------+----------------
+facile      |  41.0% |    2.4 |     1.000 |            24.3
+moyen       |  29.5% |    3.4 |     0.549 |            24.4
+difficile   |  17.0% |    5.9 |     0.455 |            24.5
+expert      |  12.5% |    8.0 |     0.420 |            24.3
+
+=> le "1 sur" est le cout : combien de puzzles generer pour en obtenir un de la bande.
+Code de sortie : 0

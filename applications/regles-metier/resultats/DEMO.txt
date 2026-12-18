@@ -1,0 +1,22 @@
+=== base de regles IAM ===
+
+  R1: un admin peut ecrire
+  R2: un admin peut lire
+  R3: un prestataire ne peut pas ecrire
+  R4: on ne peut pas ecrire et ne pas ecrire
+  R5: Alice est admin
+  R6: Alice est prestataire
+
+regles : 6 | faits : 5
+base satisfiable : NON  <-- contradiction
+
+MUS — ensemble minimal deja contradictoire (5 regles) :
+  R1: un admin peut ecrire
+  R3: un prestataire ne peut pas ecrire
+  R4: on ne peut pas ecrire et ne pas ecrire
+  R5: Alice est admin
+  R6: Alice est prestataire
+
+MSC — retirer ces 1 regle(s) pour rendre la base coherente :
+  R6: Alice est prestataire
+Code de sortie : 0
