@@ -103,6 +103,20 @@ elle ne démontre pas.** »
 
 ---
 
+## Les URL exactes à filmer
+
+| plan | URL |
+|---|---|
+| **0:04 → 0:25** (décor + révélation) | `visualisation-3d.html` — laisse tourner |
+| **0:40 → 1:05** (cas 1, transfert) | `visualisation-3d.html?t=3600` — la balle part |
+| **image fixe du transfert** | `visualisation-3d.html?t=4400&pause=1` |
+| **1:05 → 1:25** (cas 2, demi-rotation) | `visualisation-3d.html?mode=demi&t=3600` |
+| **1:25 → 1:40** (le verdict) | `visualisation-3d.html?t=7000` |
+| **1:40 → 1:55** (la simulation) | cliquer sur « ▶ simuler 10 000 » |
+
+**Le geste qui fait la vidéo :** ouvrir les deux onglets côte à côte — `?t=7000` et
+`?mode=demi&t=7000` — et les montrer **en même temps**. C'est la comparaison qui frappe.
+
 ## Notes de production
 
 | point | conseil |

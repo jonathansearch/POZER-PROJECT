@@ -73,11 +73,42 @@ la masse se conserve, et sa direction dépend de ce que l'animateur savait.
 > **Un des trois points casse, et le résultat change.** C'est exactement ce que montre la
 > comparaison transfert / demi-rotation.
 
+## La visualisation 3D — pour la vidéo
+
+`visualisation-3d.html` — **un seul fichier, aucune dépendance, aucune connexion** : tu l'ouvres,
+tu enregistres.
+
+**Ce qu'on voit :**
+
+| élément | ce qu'il montre |
+|---|---|
+| la **barre en haut** | les trois masses en pourcentage, avec `somme = 100.0 %` **qui ne bouge jamais** |
+| les **orbes violets** | la masse de chaque porte — leur taille est la probabilité |
+| la **balle bleue** | la masse **en transit** entre la porte ouverte et la porte qui la reçoit |
+| la **chèvre** | la porte révélée |
+| le **verdict** | `garder` / `changer`, recalculé par la simulation si tu cliques |
+
+**Projection 3D réelle** : caméra en perspective, sol en grille, portes avec épaisseur, porte qui
+s'ouvre en pivotant. Tout est calculé à la main dans le canvas — **rien à installer**.
+
+### Les paramètres d'URL (pour le tournage)
+
+| URL | effet |
+|---|---|
+| `visualisation-3d.html` | le mode **TRANSFERT**, lecture complète |
+| `visualisation-3d.html?mode=demi` | démarre en **DEMI-ROTATION** |
+| `visualisation-3d.html?t=7000` | saute **au verdict** |
+| `visualisation-3d.html?t=4400&pause=1` | **fige** l'image au moment où la balle est en vol |
+
+**Conseil** : `F11` pour le plein écran, puis enregistre. La fenêtre peut être en `9:16` (le cadrage
+s'adapte) ou en `16:9`.
+
 ## Fichiers
 
 | fichier | rôle |
 |---|---|
 | `monty.py` | le modèle (transfert et demi-rotation) + la simulation appariée |
+| `visualisation-3d.html` | **la simulation visuelle 3D**, un seul fichier, hors ligne |
 | `resultats/SIMULATION.txt` | la sortie complète, prête à l'écran |
 | `SCRIPT-VIDEO.md` | le script de la vidéo : accroche, plans, texte, chiffres |
 
