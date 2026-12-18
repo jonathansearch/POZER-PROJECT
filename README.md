@@ -39,7 +39,7 @@ produit une **spécification sectorielle**, pas RATISS.
 | **géométrie** | polygones exacts | remplissage, indice, unités, graphe multiplicatif | `[CALCULÉ]` |
 | **topologie** | sommets de complexes | persistance, `β₀ β₁ β₂`, Euler, contractilité | `[CALCULÉ]` |
 | **coût** | villes, distances | le voyageur à 4 villes, les trois circuits exacts | `[CALCULÉ]` — **la méthode ne résout pas** |
-| **jeux** | candidats d'une grille | sudoku : le **gel** mesure la difficulté (`ρ = −0,999`) | `[CALCULÉ]` |
+| **jeux** | candidats, positions, cellules | sudoku (`gel`, `ρ = −0,999`) · mastermind (`diamètre`, `ρ = +0,820`) · kakuro (unicité ⟺ gel total) | `[CALCULÉ]` |
 
 > **Les jeux sont une ligne sur six. La section binaire est une ligne sur six. La langue est plus
 > large que chacune.**
@@ -110,6 +110,8 @@ L'archive brute : 36 dossiers de campagne, avec empreintes `sha256`, résultats 
 | parité et coût | `[CALCULÉ]` |
 | **les deux bords** | `[CALCULÉ]` — deux protocoles |
 | **le gel mesure la difficulté (sudoku)** | `[CALCULÉ]` — `ρ = −0,999` |
+| **le diamètre mesure la difficulté (mastermind)** | `[CALCULÉ]` — `ρ = +0,820` |
+| **la bonne mesure dépend de la section** | `[CALCULÉ]` — 3 jeux, 3 réponses |
 | **le pont `W ≤ 2^k`** | **`[RÉFUTÉ]`** |
 | tout invariant de difficulté de la section binaire | `[RÉFUTÉ]` |
 
