@@ -1,0 +1,25 @@
+Cent prisonniers. Cent boîtes.
+
+Une chance sur deux puissance cent de survivre.
+
+Avec une seule règle, ils vont multiplier cette chance par quatre fois dix puissance vingt-neuf.
+
+Je te le prouve maintenant.
+
+La règle : chacun commence par la boîte qui porte son numéro. Puis il suit le numéro qu'il trouve. Cinquante ouvertures. Pas une de plus.
+
+Je simule cinquante mille parties.
+
+Chercher au hasard...
+
+Zéro.
+
+Maintenant, suivre la boucle.
+
+Trente et un pour cent.
+
+Pourquoi ? Les numéros forment des cycles. Si le plus long cycle fait cinquante boîtes ou moins, les cent trouvent. S'il en fait cinquante et une, aucun ne trouve. Tout tient à une seule boucle.
+
+Ils ne sont pas plus malins. Ils n'ont pas plus de chance. Ils ont changé la structure du problème.
+
+Le hasard n'a pas bougé. C'est le chemin qui a changé.
