@@ -1,0 +1,20 @@
+43200 arbres testés (hyperplans structurés, feuilles déconnectées ciblées)
+
+les dix pires rapports W/k :
+  W/k = 2.25  (W=9, k=4, n=6, prof=2, rand)
+  W/k = 1.25  (W=5, k=4, n=6, prof=2, rand)
+  W/k = 1.00  (W=4, k=4, n=6, prof=2, rand)
+  W/k = 0.88  (W=7, k=8, n=6, prof=3, rand)
+  W/k = 0.75  (W=3, k=4, n=6, prof=2, sum3)
+  W/k = 0.75  (W=3, k=4, n=6, prof=2, rand)
+  W/k = 0.75  (W=3, k=4, n=6, prof=2, rand)
+  W/k = 0.75  (W=3, k=4, n=6, prof=2, rand)
+  W/k = 0.75  (W=3, k=4, n=6, prof=2, rand)
+  W/k = 0.75  (W=3, k=4, n=6, prof=2, rand)
+
+CONTRE-EXEMPLES au pont (W > k) : 2
+  CONTRE-EXEMPLE n=6 prof=2 mode=rand: W=9 > k=4, S=[(1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 1, 1), (1, 0, 0, 1, 0, 1), (1, 0, 1, 0, 0, 1), (1, 1, 0, 0, 1, 0), (1, 1, 0, 1, 1, 1), (1, 1, 1, 0, 0, 0), (1, 1, 1, 0, 1, 1), (1, 1, 1, 1, 0, 1)]
+  CONTRE-EXEMPLE n=6 prof=2 mode=rand: W=5 > k=4, S=[(0, 0, 0, 1, 0, 0), (0, 0, 0, 1, 1, 1), (0, 0, 1, 1, 1, 0), (0, 1, 0, 1, 0, 1), (1, 0, 1, 1, 1, 1)]
+
+BILAN : 43198/43200 contrôles réussis ; 2 échec(s).
+Code de sortie : 0

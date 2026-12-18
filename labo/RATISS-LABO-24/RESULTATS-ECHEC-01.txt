@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/project/RATISS-LABO-24/registre_compression.py", line 73, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/project/RATISS-LABO-24/registre_compression.py", line 39, in main
+    rho = d / log2(N)
+          ~~^~~~~~~~~
+ZeroDivisionError: float division by zero
+
+real	0m0.033s
+user	0m0.023s
+sys	0m0.010s
+Code de sortie : 1

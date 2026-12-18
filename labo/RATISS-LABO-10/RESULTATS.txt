@@ -1,0 +1,9 @@
+Lot A : 516 triangles + 126 enveloppes = 642 polygones convexes
+Lot B : 516 quadrilatères entaillés construits
+
+BILAN : 7730/7730 contrôles réussis ; 0 échec(s).
+
+real	0m1.008s
+user	0m1.001s
+sys	0m0.007s
+Code de sortie Python : 0

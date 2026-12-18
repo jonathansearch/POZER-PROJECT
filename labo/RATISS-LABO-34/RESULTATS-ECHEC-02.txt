@@ -1,0 +1,14 @@
+n= 8 : δ_bord ≈ 5.256   (encadrement 5.250 .. 5.262)
+n=10 : δ_bord ≈ 4.869   (encadrement 4.863 .. 4.875)
+n=12 : δ_bord ≈ 4.729   (encadrement 4.723 .. 4.734)
+n=14 : δ_bord ≈ 4.799   (encadrement 4.793 .. 4.805)
+n=16 : δ_bord ≈ 4.658   (encadrement 4.652 .. 4.664)
+n=18 : δ_bord ≈ 4.693   (encadrement 4.688 .. 4.699)
+n=20 : δ_bord ≈ 4.717   (encadrement 4.711 .. 4.723)
+
+ajustement δ_bord(n) = 4.540 + 41.074 · n^(−2.00)   (erreur 0.03191)
+position asymptotique estimée : δ∞ ≈ 4.540
+
+BILAN : 14/15 contrôles réussis ; 1 échec(s).
+ÉCHEC: C: δ_bord ne décroît pas [5.256, 4.869, 4.729, 4.799, 4.658, 4.693, 4.717]
+Code de sortie : 1

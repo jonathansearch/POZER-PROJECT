@@ -1,0 +1,12 @@
+256 formules ; satisfaisables = 255
+Signature de Betti : 7 valeurs distinctes, 1 collision(s)
+Code-barres        : 24 valeurs distinctes, 1 collision(s)
+  collision Betti ((1, 0, 1), (1, 0, 0)) -> statuts {False, True}
+  collision code  (((0, 1), (0, 2), (0, 4), (0, None)), (), ((6, None),)) -> statuts {False, True}
+
+BILAN : 771/771 contrôles réussis ; 0 échec(s).
+
+real	0m0.189s
+user	0m0.183s
+sys	0m0.005s
+Code de sortie : 0

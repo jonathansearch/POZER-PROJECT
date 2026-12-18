@@ -1,0 +1,26 @@
+Cellule acceptée :
+   A·x >= 2   avec A = (2, 2, -1, -2, -2, 2)
+   B·x >= 0   avec B = (0, -2, 2, 1, 2, -1)
+
+Vérification des 9 points :
+   (1, 0, 0, 0, 0, 0)  A·x= 2  B·x= 0  OK
+   (1, 0, 0, 0, 1, 1)  A·x= 2  B·x= 1  OK
+   (1, 0, 0, 1, 0, 1)  A·x= 2  B·x= 0  OK
+   (1, 0, 1, 0, 0, 1)  A·x= 3  B·x= 1  OK
+   (1, 1, 0, 0, 1, 0)  A·x= 2  B·x= 0  OK
+   (1, 1, 0, 1, 1, 1)  A·x= 2  B·x= 0  OK
+   (1, 1, 1, 0, 0, 0)  A·x= 3  B·x= 0  OK
+   (1, 1, 1, 0, 1, 1)  A·x= 3  B·x= 1  OK
+   (1, 1, 1, 1, 0, 1)  A·x= 3  B·x= 0  OK
+
+9/9 points vérifiés dans la cellule
+
+Vérification des 55 autres points du cube (doivent être DEHORS) :
+   55/55 points correctement dehors
+
+Distances deux à deux :
+   valeurs prises : [2, 4]  -> minimum 2 >= 2
+   => AUCUNE paire voisine  =>  W = 9 composantes isolées
+
+VERDICT : W = 9 > k = 4  =>  W <= k est FAUX
+          W = 9 <= 2^4 = 16  =>  W <= 2^k SURVIT

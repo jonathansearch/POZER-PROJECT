@@ -1,0 +1,16 @@
+2000 instances ; satisfaisables = 1999, insatisfaisables = 1
+signatures de la loi 1 : 8 valeurs distinctes
+collisions mixtes SAT/non-SAT : 1
+  (1, 0, 1) -> {False, True}
+
+BILAN : 2114/4000 contrôles réussis ; 1886 échec(s).
+ÉCHEC: A: identité d’Euler
+ÉCHEC: A: identité d’Euler
+ÉCHEC: A: identité d’Euler
+ÉCHEC: A: identité d’Euler
+ÉCHEC: A: identité d’Euler
+
+real	0m0.990s
+user	0m0.980s
+sys	0m0.010s
+Code de sortie : 1

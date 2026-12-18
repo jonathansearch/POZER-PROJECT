@@ -1,0 +1,3 @@
+cas exhaustifs testés : 5694
+composantes maximales dans un demi-espace : 1
+VERDICT : AUCUN contre-exemple au lemme

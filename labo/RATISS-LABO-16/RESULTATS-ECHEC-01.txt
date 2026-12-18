@@ -1,0 +1,43 @@
+Lot A : identité binomiale Σ_{i≤n}C(k,i) vs 2^k, n=1..10, k=1..14
+Lot B : arbre linéaire de profondeur W−1 sur W points, W=2..12
+Lot C : semi-algébriques de R, W ≤ kd+1, d,k ≤ 4, 5 variantes
+
+Table des trois régimes (borne la plus forte) :
+ n | W | k (comptage) | k (arrangement) | régime
+ 1 | 4 | 2 | 3 | linéaire
+ 1 | 12 | 4 | 11 | linéaire
+ 1 | 100 | 7 | 99 | linéaire
+ 1 | 10000 | 14 | 9999 | linéaire
+ 2 | 4 | 2 | 2 | polynomial
+ 2 | 12 | 4 | 5 | polynomial
+ 2 | 100 | 7 | 14 | polynomial
+ 2 | 10000 | 14 | 141 | polynomial
+ 3 | 4 | 2 | 2 | polynomial
+ 3 | 12 | 4 | 4 | polynomial
+ 3 | 100 | 7 | 9 | polynomial
+ 3 | 10000 | 14 | 40 | polynomial
+ 5 | 4 | 2 | 2 | polynomial
+ 5 | 12 | 4 | 4 | polynomial
+ 5 | 100 | 7 | 7 | polynomial
+ 5 | 10000 | 14 | 18 | polynomial
+ 8 | 4 | 2 | 2 | polynomial
+ 8 | 12 | 4 | 4 | polynomial
+ 8 | 100 | 7 | 7 | polynomial
+ 8 | 10000 | 14 | 14 | polynomial
+
+BILAN : 242/253 contrôles réussis ; 11 échec(s).
+ÉCHEC: B1 W=2: arbre de profondeur 1
+ÉCHEC: B1 W=3: arbre de profondeur 2
+ÉCHEC: B1 W=4: arbre de profondeur 3
+ÉCHEC: B1 W=5: arbre de profondeur 4
+ÉCHEC: B1 W=6: arbre de profondeur 5
+ÉCHEC: B1 W=7: arbre de profondeur 6
+ÉCHEC: B1 W=8: arbre de profondeur 7
+ÉCHEC: B1 W=9: arbre de profondeur 8
+ÉCHEC: B1 W=10: arbre de profondeur 9
+ÉCHEC: B1 W=11: arbre de profondeur 10
+
+real	0m2.737s
+user	0m2.728s
+sys	0m0.008s
+Code de sortie : 1

@@ -1,0 +1,29 @@
+L'ARBRE (profondeur 2, donc k = 4 feuilles) :
+  si  somme(x) <= 2 :
+      si  -somme(x) <= -2 :   -> 1     (c'est-a-dire somme(x) = 2)
+      sinon :                 -> 0
+  sinon :                     -> 0  (les deux feuilles)
+
+L'ENSEMBLE ACCEPTE : { x : somme(x) = 2 }
+
+n  | |S| = C(n,2) | W    | 2^k (k=4) | le pont W <= 2^k ?
+---+--------------+------+-----------+-------------------
+ 4 |            6 |    6 |        16 | TIENT
+ 5 |           10 |   10 |        16 | TIENT
+ 6 |           15 |   15 |        16 | TIENT
+ 7 |           21 |   21 |        16 | ** FAUX **
+ 8 |           28 |   28 |        16 | ** FAUX **
+ 9 |           36 |   36 |        16 | ** FAUX **
+10 |           45 |   45 |        16 | ** FAUX **
+11 |           55 |   55 |        16 | ** FAUX **
+12 |           66 |   66 |        16 | ** FAUX **
+
+Deux points de meme poids sont a distance PAIR, donc jamais voisins.
+=> chaque point est sa propre composante : W = C(n,2).
+
+VERDICT : pour tout n >= 7, W = C(n,2) > 16 = 2^k.
+          Le pont W <= 2^k est FAUX.
+
+ET PLUS FORT : a k FIXE (4), W = C(n,2) est NON BORNE quand n grandit.
+          => AUCUNE borne de la forme W <= f(k) ne peut tenir.
+          => le pont est mort, definitivement.

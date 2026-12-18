@@ -1,0 +1,31 @@
+δ      | n=12 | n=16 | n=20 | n=24
+ 3.5   |    8.2 (1.00) |   19.7 (1.00) |   28.5 (1.00) |   39.2 (1.00) |
+ 4.0   |   19.5 (0.76) |   39.7 (0.88) |   35.6 (0.92) |   77.7 (0.76) |
+ 4.5   |   35.7 (0.64) |   62.9 (0.44) |   95.2 (0.44) |   96.1 (0.48) |
+ 5.0   |   17.7 (0.52) |   38.1 (0.44) |   44.4 (0.44) |   18.7 (0.16) |
+ 5.5   |   55.0 (0.12) |   63.0 (0.16) |   71.5 (0.12) |   28.0 (0.04) |
+ 6.0   |    4.0 (0.04) |   17.2 (0.16) |    0.0 (0.00) |   14.0 (0.08) |
+
+Pic des transferts, et épaisseur où le taux passe par 0,5 :
+  n=10 : pic 5.5 (26.1 transferts)   demi 5.12   noyau au pic 0.12
+  n=11 : pic 5.0 (35.5 transferts)   demi 5.07   noyau au pic 0.21
+  n=12 : pic 5.5 (55.0 transferts)   demi 5.03   noyau au pic 0.33
+  n=13 : pic 4.5 (28.5 transferts)   demi 4.43   noyau au pic 0.00
+  n=14 : pic 4.5 (30.2 transferts)   demi 4.84   noyau au pic 0.35
+  n=15 : pic 4.5 (30.1 transferts)   demi 4.62   noyau au pic 0.21
+  n=16 : pic 5.5 (63.0 transferts)   demi 4.43   noyau au pic 0.25
+  n=17 : pic 5.5 (78.0 transferts)   demi 4.69   noyau au pic 0.00
+  n=18 : pic 5.5 (48.8 transferts)   demi 4.47   noyau au pic 0.33
+  n=19 : pic 5.0 (103.5 transferts)   demi 4.42   noyau au pic 0.33
+  n=20 : pic 4.5 (95.2 transferts)   demi 4.44   noyau au pic 0.45
+  n=21 : pic 6.0 (92.0 transferts)   demi 4.61   noyau au pic 0.00
+  n=22 : pic 4.5 (96.1 transferts)   demi 4.46   noyau au pic 0.25
+
+BILAN : 21/27 contrôles réussis ; 6 échec(s).
+ÉCHEC: C n=11: taux
+ÉCHEC: A n=16: pic 5.5 vs demi 4.431818181818182
+ÉCHEC: A n=17: pic 5.5 vs demi 4.694444444444445
+ÉCHEC: A n=18: pic 5.5 vs demi 4.472222222222222
+ÉCHEC: A n=19: pic 5.0 vs demi 4.425
+ÉCHEC: A n=21: pic 6.0 vs demi 4.613636363636363
+Code de sortie : 1

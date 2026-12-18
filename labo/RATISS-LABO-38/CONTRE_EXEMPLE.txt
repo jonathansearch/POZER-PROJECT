@@ -1,0 +1,30 @@
+CONTRE-EXEMPLE AU PONT FORT  (W <= k est FAUX)
+============================================================
+n = 6, profondeur = 2, feuilles k = 4
+composantes W = 9
+
+si (2, 2, -1, -2, -2, 2)·x <= 1 :
+  si (0, 1, 0, 2, 1, 2)·x <= 0 :
+    SORTIE 0
+  sinon :
+    SORTIE 0
+sinon :
+  si (0, -2, 2, 1, 2, -1)·x <= -1 :
+    SORTIE 0
+  sinon :
+    SORTIE 1
+
+ensemble accepté S :
+    (1, 0, 0, 0, 0, 0)
+    (1, 0, 0, 0, 1, 1)
+    (1, 0, 0, 1, 0, 1)
+    (1, 0, 1, 0, 0, 1)
+    (1, 1, 0, 0, 1, 0)
+    (1, 1, 0, 1, 1, 1)
+    (1, 1, 1, 0, 0, 0)
+    (1, 1, 1, 0, 1, 1)
+    (1, 1, 1, 1, 0, 1)
+Traceback (most recent call last):
+  File "<stdin>", line 70, in <module>
+  File "<stdin>", line 70, in <genexpr>
+TypeError: 'set' object is not subscriptable

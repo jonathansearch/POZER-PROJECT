@@ -1,0 +1,10 @@
+2000 couches a n=4, m=18 : 1616 calmables, 384 impossibles
+classe minoritaire : 19.2% (exige >= 20%)
+valeurs distinctes de lambda2 (a 1e-6) : 1
+collisions mixtes (meme valeur, statut different) : 1
+
+VERDICT : la loi 2 est REFUTEE (1 collisions mixtes).
+
+BILAN : 6000/6001 controles reussis ; 1 echec(s).
+ECHEC: D: population degeneree (1616/2000 calmables, classe minoritaire 19.2%)
+Code de sortie : 1

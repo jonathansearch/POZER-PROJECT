@@ -1,0 +1,2 @@
+6efdcf48fccee9d6cb7697b44ca7db5f7f2f4fb53191d8dbb4cf1b3c3b357e77  RATISS-LABO-24/PROTOCOLE-v3.md
+8db893568f82c3e6bc828ac47757931f02a4b0dfcc4724d33d3a9cc78dcfdd34  RATISS-LABO-24/registre_compression.py

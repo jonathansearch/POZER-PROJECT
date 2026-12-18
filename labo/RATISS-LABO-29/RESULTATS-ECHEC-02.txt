@@ -1,0 +1,7 @@
+  n | δ   | k=1   k=2   k=4   k=8  k=16  k=32  k=64 | k*
+
+k* : petit n (≤14) max = -, grand n (≥18) max = -
+
+BILAN : 119/119 contrôles réussis ; 0 échec(s).
+ÉCHEC: nombre de contrôles 119 au lieu de 1135
+Code de sortie : 1

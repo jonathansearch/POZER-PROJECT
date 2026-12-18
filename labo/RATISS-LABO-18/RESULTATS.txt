@@ -1,0 +1,27 @@
+A : facteur de la grille ≤ n/(n!)^(1/n), n=1..6, t=2..10
+B : borne k ≥ (W−1)/d atteinte, d=1..6, W=2..20
+
+Le degré divise la borne mais ne change pas le régime (W = 20) :
+ d | k_min = ⌈(W−1)/d⌉
+ 1 | 19
+ 2 | 10
+ 3 | 7
+ 4 | 5
+ 5 | 4
+ 6 | 4
+
+Le facteur n/(n!)^(1/n) :
+ n | n/(n!)^(1/n)
+ 1 | 1.000
+ 2 | 1.414
+ 3 | 1.651
+ 4 | 1.807
+ 5 | 1.919
+ 6 | 2.004
+
+BILAN : 282/282 contrôles réussis ; 0 échec(s).
+
+real	0m15.355s
+user	0m15.335s
+sys	0m0.013s
+Code de sortie : 0

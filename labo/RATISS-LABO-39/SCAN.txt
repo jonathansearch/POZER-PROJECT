@@ -1,0 +1,14 @@
+n | m  | delta | SAT/N | graphe complet ? | valeurs distinctes de lambda2
+--+----+-------+-------+------------------+-----------------------------
+4 | 12 |   3.0 | 295/300 | 300/300            |  1 valeurs, 1 collision(s) mixte(s)
+4 | 16 |   4.0 | 275/300 | 300/300            |  1 valeurs, 1 collision(s) mixte(s)
+4 | 18 |   4.5 | 249/300 | 300/300            |  1 valeurs, 1 collision(s) mixte(s)
+4 | 20 |   5.0 | 209/300 | 300/300            |  1 valeurs, 1 collision(s) mixte(s)
+5 | 15 |   3.0 | 296/300 | 285/300            |  2 valeurs, 2 collision(s) mixte(s)
+5 | 20 |   4.0 | 261/300 | 294/300            |  2 valeurs, 2 collision(s) mixte(s)
+5 | 22 |   4.5 | 239/300 | 296/300            |  2 valeurs, 2 collision(s) mixte(s)
+5 | 25 |   5.0 | 187/300 | 300/300            |  1 valeurs, 1 collision(s) mixte(s)
+6 | 18 |   3.0 | 299/300 | 239/300            |  4 valeurs, 1 collision(s) mixte(s)
+6 | 24 |   4.0 | 256/300 | 277/300            |  2 valeurs, 2 collision(s) mixte(s)
+6 | 27 |   4.5 | 230/300 | 289/300            |  2 valeurs, 2 collision(s) mixte(s)
+6 | 30 |   5.0 | 169/300 | 297/300            |  2 valeurs, 2 collision(s) mixte(s)

@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/workspace/project/RATISS-LABO-23/parite_croissance.py", line 82, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/project/RATISS-LABO-23/parite_croissance.py", line 42, in main
+    check(sum(1 for d in degres(lambda i: v[i], n) if d % 2) == 2, f'A2 n={n}')
+                         ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/workspace/project/RATISS-LABO-23/parite_croissance.py", line 33, in degres
+    return [len(voisins(i)) for i in range(n)]
+                ~~~~~~~^^^
+  File "/workspace/project/RATISS-LABO-23/parite_croissance.py", line 42, in <lambda>
+    check(sum(1 for d in degres(lambda i: v[i], n) if d % 2) == 2, f'A2 n={n}')
+                                          ~^^^
+KeyError: 0
+
+real	0m0.029s
+user	0m0.019s
+sys	0m0.010s
+Code de sortie : 1

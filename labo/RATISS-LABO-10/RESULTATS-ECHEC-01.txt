@@ -1,0 +1,29 @@
+Lot A : 516 triangles + 126 enveloppes = 642 polygones convexes
+Lot B : 56 quadruplets non convexes sur 126
+
+BILAN : 4884/4914 contrôles réussis ; 30 échec(s).
+ÉCHEC: B0: centroïdes
+ÉCHEC: B1: centroïdes
+ÉCHEC: B3: centroïdes
+ÉCHEC: B4: centroïdes
+ÉCHEC: B6: centroïdes
+ÉCHEC: B8: centroïdes
+ÉCHEC: B9: centroïdes
+ÉCHEC: B12: centroïdes
+ÉCHEC: B15: centroïdes
+ÉCHEC: B16: centroïdes
+ÉCHEC: B17: centroïdes
+ÉCHEC: B18: centroïdes
+ÉCHEC: B19: centroïdes
+ÉCHEC: B22: centroïdes
+ÉCHEC: B23: centroïdes
+ÉCHEC: B24: centroïdes
+ÉCHEC: B27: centroïdes
+ÉCHEC: B30: centroïdes
+ÉCHEC: B33: centroïdes
+ÉCHEC: B34: centroïdes
+
+real	0m0.502s
+user	0m0.495s
+sys	0m0.006s
+Code de sortie Python : 1

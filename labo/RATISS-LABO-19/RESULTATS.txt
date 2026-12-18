@@ -1,0 +1,21 @@
+Distribution de #sub pour n = 1, 2, 3 :
+ n=1 : {2: 2, 3: 2}  moyenne=2.50  max=3  (3^n=3)
+ n=2 : {3: 2, 5: 6, 6: 8}  moyenne=5.25  max=6  (3^n=9)
+ n=3 : {4: 2, 7: 6, 8: 8, 9: 20, 10: 52, 11: 64, 12: 46, 13: 58}  moyenne=11.03  max=13  (3^n=27)
+
+BILAN : 318/832 contrôles réussis ; 514 échec(s).
+ÉCHEC: B n=1 f=(0, 0): profondeur 0 < log2 2
+ÉCHEC: B n=1 f=(1, 0): profondeur 1 < log2 3
+ÉCHEC: B n=1 f=(0, 1): profondeur 1 < log2 3
+ÉCHEC: B n=1 f=(1, 1): profondeur 0 < log2 2
+ÉCHEC: B n=2 f=(0, 0, 0, 0): profondeur 0 < log2 3
+ÉCHEC: B n=2 f=(1, 0, 0, 0): profondeur 2 < log2 5
+ÉCHEC: A n=2 f=(0, 1, 0, 0): 6 vs 5
+ÉCHEC: B n=2 f=(0, 1, 0, 0): profondeur 2 < log2 6
+ÉCHEC: A n=2 f=(1, 1, 0, 0): 6 vs 5
+ÉCHEC: B n=2 f=(1, 1, 0, 0): profondeur 1 < log2 6
+
+real	0m0.041s
+user	0m0.036s
+sys	0m0.004s
+Code de sortie : 1

@@ -1,0 +1,16 @@
+ n | explicite : longueur, rapport | succinct : longueur, rapport
+ 2 |      1  0.0152      |          3  0.045
+ 5 |      4  0.0580      |         31  0.449
+10 |      9  0.1216      |       1023  13.824
+15 |     14  0.1772      |      32767  414.772
+20 |     19  0.2262      |    1048575  12483.036
+22 |     21  0.2442      |    4194303  48770.965
+
+rapport à n=20 : explicite 0.2262  succinct 12483.04  (facteur 55188)
+
+BILAN : 130/130 contrôles réussis ; 0 échec(s).
+
+real	0m3.224s
+user	0m3.215s
+sys	0m0.007s
+Code de sortie : 0

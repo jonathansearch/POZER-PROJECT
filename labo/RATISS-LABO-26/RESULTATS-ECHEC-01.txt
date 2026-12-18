@@ -1,0 +1,35 @@
+δ      | n=12 | n=16 | n=20 | n=24
+ 3.5   |   42.7 (0.87) |   37.1 (1.00) |   38.9 (1.00) |  105.9 (0.93) |
+ 4.0   |   50.7 (0.93) |   50.7 (0.93) |  105.0 (0.73) |  163.5 (0.80) |
+ 4.5   |   81.5 (0.40) |  110.1 (0.60) |  175.0 (0.53) |  193.2 (0.33) |
+ 5.0   |   85.4 (0.60) |  143.7 (0.27) |  178.6 (0.33) |  220.1 (0.20) |
+ 5.5   |  101.9 (0.27) |  142.0 (0.20) |  185.9 (0.20) |  226.5 (0.07) |
+ 6.0   |  108.2 (0.27) |  160.0 (0.00) |  180.9 (0.13) |  240.0 (0.00) |
+
+Pic des transferts, et épaisseur où le taux passe par 0,5 :
+  n=10 : pic 6.0 (89.3 transferts)   demi 5.19
+  n=11 : pic 6.0 (110.0 transferts)   demi 4.46
+  n=12 : pic 6.0 (108.2 transferts)   demi 4.41
+  n=13 : pic 6.0 (95.5 transferts)   demi 5.19
+  n=14 : pic 6.0 (140.0 transferts)   demi 4.39
+  n=15 : pic 6.0 (150.0 transferts)   demi 4.46
+  n=16 : pic 6.0 (160.0 transferts)   demi 4.65
+  n=17 : pic 6.0 (170.0 transferts)   demi 4.38
+  n=18 : pic 5.5 (157.7 transferts)   demi 5.12
+  n=19 : pic 5.5 (184.2 transferts)   demi 4.85
+  n=20 : pic 5.5 (185.9 transferts)   demi 4.58
+  n=21 : pic 6.0 (210.0 transferts)   demi 4.55
+  n=22 : pic 5.5 (220.0 transferts)   demi 4.69
+  n=23 : pic 5.5 (230.0 transferts)   demi 4.29
+  n=24 : pic 6.0 (240.0 transferts)   demi 4.32
+
+BILAN : 26/44 contrôles réussis ; 18 échec(s).
+ÉCHEC: A n=10: pic 6.0 vs demi 5.1875
+ÉCHEC: A n=11: pic 6.0 vs demi 4.464285714285714
+ÉCHEC: C n=12: taux
+ÉCHEC: A n=12: pic 6.0 vs demi 4.40625
+ÉCHEC: B n=12: pic non croissant
+ÉCHEC: A n=13: pic 6.0 vs demi 5.1875
+ÉCHEC: B n=13: pic non croissant
+ÉCHEC: A n=14: pic 6.0 vs demi 4.392857142857143
+Code de sortie : 1

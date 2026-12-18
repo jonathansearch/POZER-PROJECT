@@ -1,0 +1,9 @@
+2000 couches a n=4, m=8 : 2000 calmables, 0 impossibles
+valeurs distinctes de lambda2 (a 1e-6) : 2
+collisions mixtes (meme valeur, statut different) : 0
+
+VERDICT : la loi 2 SURVIT sur cette population (0 collision mixte).
+          Elle merite donc une campagne dediee, pas un abandon.
+
+BILAN : 6000/6000 controles reussis ; 0 echec(s).
+Code de sortie : 0

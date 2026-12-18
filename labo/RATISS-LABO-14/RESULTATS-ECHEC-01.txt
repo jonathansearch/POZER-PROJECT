@@ -1,0 +1,31 @@
+Lot A : graphe des transferts libre (N=3..40) et restreint (N=3..60)
+Lot B : demi-rotation, identité binaire, composition (455 triplets)
+Lot C : voyageur à 4 villes, deux instances de contour 76
+Lot D : poignées de main et marche vers le deuxième bout (N=3..30)
+
+BILAN : 1211/1253 contrôles réussis ; 42 échec(s).
+ÉCHEC: A3 N=4
+ÉCHEC: A3 N=6
+ÉCHEC: A3 N=8
+ÉCHEC: A3 N=9
+ÉCHEC: A3 N=10
+ÉCHEC: A3 N=12
+ÉCHEC: A3 N=14
+ÉCHEC: A3 N=15
+ÉCHEC: A3 N=16
+ÉCHEC: A3 N=18
+ÉCHEC: A3 N=20
+ÉCHEC: A3 N=21
+ÉCHEC: A3 N=22
+ÉCHEC: A3 N=24
+ÉCHEC: A3 N=25
+ÉCHEC: A3 N=26
+ÉCHEC: A3 N=27
+ÉCHEC: A3 N=28
+ÉCHEC: A3 N=30
+ÉCHEC: A3 N=32
+
+real	0m1.416s
+user	0m1.408s
+sys	0m0.007s
+Code de sortie Python : 1

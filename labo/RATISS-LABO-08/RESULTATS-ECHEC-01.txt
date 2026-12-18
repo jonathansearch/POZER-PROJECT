@@ -1,0 +1,25 @@
+Lot A : 560 triples, 44 alignés, 516 triangles
+Lot D : 126 quadruplets, enveloppes à 3 sommets = 56, à 4 sommets = 70
+
+Points de grille sur un bord : 2660 (exclus de la comparaison)
+BILAN : 13452/13482 contrôles réussis ; 30 échec(s).
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice
+ÉCHEC: rotation: indice

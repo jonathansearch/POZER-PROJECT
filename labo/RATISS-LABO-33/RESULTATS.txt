@@ -1,0 +1,28 @@
+161 couches utilisables ; entraînement 80, test 81
+
+invariant    | seuil (entraînement) | sens | exactitude test
+constant     |              (aucun) |    - | 0.500
+ecart        |               2.6011 |    1 | 0.509
+bord         |               0.0333 |   -1 | 0.529
+purs         |               0.0690 |   -1 | 0.508
+gel16        |               0.0742 |   -1 | 0.538
+maxocc       |              15.5000 |    1 | 0.540
+lam2         |               0.3038 |    1 | 0.518
+grappes      |               0.2158 |    1 | 0.569
+
+meilleur : grappes à 0.569 (hasard = 0,500)
+
+Test de permutation (200 tirages des étiquettes d'entraînement) :
+  constant     : observé 0.500  p = 1.000
+  ecart        : observé 0.509  p = 0.473
+  bord         : observé 0.529  p = 0.403
+  purs         : observé 0.508  p = 0.358
+  gel16        : observé 0.538  p = 0.289
+  maxocc       : observé 0.540  p = 0.244
+  lam2         : observé 0.518  p = 0.423
+  grappes      : observé 0.569  p = 0.184
+
+classifieurs significatifs (p ≤ 0,05) : aucun
+
+BILAN : 16/16 contrôles réussis ; 0 échec(s).
+Code de sortie : 0

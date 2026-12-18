@@ -1,0 +1,11 @@
+Lot A : 199 valeurs de n ; β0=τ(n) partout
+Lot B : 46 premiers ; β1=(p−2)(p−3)/2 partout
+Lot C : 80 couples ; β0(ab)=β0(a)·β0(b) partout
+Lot D : n=15, 225 couples, morphismes mod 3 et mod 5
+
+BILAN : 1372/1372 contrôles réussis ; 0 échec(s).
+
+real	0m2.653s
+user	0m2.593s
+sys	0m0.060s
+Code de sortie Python : 0

@@ -1,0 +1,17 @@
+Programmes fixés : 22 ; erreurs attendues : 8
+Non-régression : 64 graphes, 516 triangles, 49 valeurs de n
+
+BILAN : 1860/1868 contrôles réussis ; 8 échec(s).
+ÉCHEC: P8: ['[]'] au lieu de [[(0,1)]]
+ÉCHEC: NR4 1: β0
+ÉCHEC: NR4 2: β0
+ÉCHEC: NR4 3: β0
+ÉCHEC: NR4 8: β0
+ÉCHEC: NR4 9: β0
+ÉCHEC: NR4 10: β0
+ÉCHEC: NR4 11: β0
+
+real	0m0.237s
+user	0m0.223s
+sys	0m0.013s
+Code de sortie Python : 1

@@ -1,0 +1,28 @@
+CONTRE-EXEMPLE MINIMAL — n = 6
+cellule convexe : {x : (-1, -1, -1, -1, 1, 1)·x <= -1  ET  (1, 1, 1, 1, -1, -1)·x <= 1}
+points du cube dans la cellule : 20
+    (0, 0, 0, 1, 0, 0)
+    (0, 0, 1, 0, 0, 0)
+    (0, 0, 1, 1, 0, 1)
+    (0, 0, 1, 1, 1, 0)
+    (0, 1, 0, 0, 0, 0)
+    (0, 1, 0, 1, 0, 1)
+    (0, 1, 0, 1, 1, 0)
+    (0, 1, 1, 0, 0, 1)
+    (0, 1, 1, 0, 1, 0)
+    (0, 1, 1, 1, 1, 1)
+    (1, 0, 0, 0, 0, 0)
+    (1, 0, 0, 1, 0, 1)
+    (1, 0, 0, 1, 1, 0)
+    (1, 0, 1, 0, 0, 1)
+    (1, 0, 1, 0, 1, 0)
+    (1, 0, 1, 1, 1, 1)
+    (1, 1, 0, 0, 0, 1)
+    (1, 1, 0, 0, 1, 0)
+    (1, 1, 0, 1, 1, 1)
+    (1, 1, 1, 0, 1, 1)
+composantes (distance min >= 2 entre tous) : W = 20
+arbre : 2 tests, donc k = 4 feuilles ; on étiquette la cellule 1, les autres 0.
+CONCLUSION : W = 20 > k = 4  =>  le pont fort est FAUX.
+MAIS : W = 20 <= 2^4 = 16  =>  l'énoncé du cycle 13 (W <= 2^k) SURVIT.
+distance minimale entre deux points : 2 (>= 2 donc aucun voisin)

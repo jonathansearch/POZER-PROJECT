@@ -1,0 +1,12 @@
+161 couches utilisables ; entraînement 80, test 81
+
+invariant    | seuil (entraînement) | exactitude test
+Traceback (most recent call last):
+  File "/workspace/project/RATISS-LABO-33/classer.py", line 276, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/project/RATISS-LABO-33/classer.py", line 262, in main
+    print(f'{nom:12s} | {seuil if seuil is None else round(seuil, 4):>8} '
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__
+Code de sortie : 1

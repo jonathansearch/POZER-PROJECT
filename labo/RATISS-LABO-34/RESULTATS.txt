@@ -1,0 +1,14 @@
+n= 8 : δ_bord ≈ 5.256   (encadrement 5.250 .. 5.262)
+n=10 : δ_bord ≈ 4.869   (encadrement 4.863 .. 4.875)
+n=12 : δ_bord ≈ 4.729   (encadrement 4.723 .. 4.734)
+n=14 : δ_bord ≈ 4.799   (encadrement 4.793 .. 4.805)
+n=16 : δ_bord ≈ 4.658   (encadrement 4.652 .. 4.664)
+n=18 : δ_bord ≈ 4.693   (encadrement 4.688 .. 4.699)
+n=20 : δ_bord ≈ 4.717   (encadrement 4.711 .. 4.723)
+
+ajustement δ_bord(n) = 4.690 + 18412.181 · n^(−5.00)   (erreur 0.00978)
+position asymptotique estimée : δ∞ ≈ 4.690
+ATTENTION : l’optimum est sur une BORNE du balayage — l’exposant n’est pas identifié par ces données, seulement minoré.
+
+BILAN : 16/16 contrôles réussis ; 0 échec(s).
+Code de sortie : 0

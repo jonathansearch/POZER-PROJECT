@@ -1,0 +1,4 @@
+cas stables : 300/300 ; divergences : []
+
+BILAN : 300/300 contrôles réussis ; 0 échec(s).
+Code de sortie Python : 0

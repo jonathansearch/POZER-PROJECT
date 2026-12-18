@@ -1,0 +1,20 @@
+carré: H0=((0, 0), (0, 0), (0, 0), (0, None)) H1=((0, None),) β0=[1, 1, 1] β1=[1, 1, 1]
+carré+diag1: H0=((0, 0), (0, 0), (0, 0), (0, None)) H1=((0, 1), (1, 1)) β0=[1, 1, 1] β1=[1, 0, 0]
+pentagone+corde2: H0=((0, 0), (0, 0), (0, 0), (0, 0), (0, None)) H1=((0, None), (2, 2)) β0=[1, 1, 1] β1=[1, 1, 1]
+deux carrés reliés: H0=((0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, None)) H1=((0, None), (0, None)) β0=[1, 1, 1] β1=[2, 2, 2]
+triangle: H0=((0, 0), (0, 0), (0, None)) H1=((0, 0),) β0=[1, 1, 1] β1=[0, 0, 0]
+K4: H0=((0, 0), (0, 0), (0, 0), (0, None)) H1=((0, 0), (0, 0), (0, 0)) β0=[1, 1, 1] β1=[0, 0, 0]
+
+Lot B : 64 graphes ; classes H1 tuées par le remplissage = 31 ; graphes contenant un triangle = 23
+
+BILAN : 3589/3598 contrôles réussis ; 9 échec(s).
+ÉCHEC: carré: barres H0 ((0, 0), (0, 0), (0, 0), (0, None))
+ÉCHEC: carré+diag1: barres H0 ((0, 0), (0, 0), (0, 0), (0, None))
+ÉCHEC: carré+diag1: barres H1 ((0, 1), (1, 1))
+ÉCHEC: pentagone+corde2: barres H0 ((0, 0), (0, 0), (0, 0), (0, 0), (0, None))
+ÉCHEC: pentagone+corde2: barres H1 ((0, None), (2, 2))
+ÉCHEC: pentagone+corde2: β1 [1, 1, 1]
+ÉCHEC: deux carrés reliés: barres H0 ((0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, None))
+ÉCHEC: triangle: barres H0 ((0, 0), (0, 0), (0, None))
+ÉCHEC: K4: barres H0 ((0, 0), (0, 0), (0, 0), (0, None))
+ÉCHEC: nombre de contrôles 3598 au lieu de 3586

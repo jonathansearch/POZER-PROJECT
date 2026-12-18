@@ -1,0 +1,7 @@
+pire rapport W / 2^k : 0.250
+pire rapport W / k   : 0.750
+
+aucun contre-exemple à « W ≤ 2^k » sur 2400 arbres
+
+BILAN : 4800/4800 contrôles réussis ; 0 échec(s).
+Code de sortie : 0

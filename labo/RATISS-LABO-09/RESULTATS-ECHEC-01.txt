@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/project/RATISS-LABO-09/unites.py", line 111, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/project/RATISS-LABO-09/unites.py", line 88, in main
+    check(b0[a * b] == b0[a] * b0[b], f'C({a},{b}): {b0[a*b]} vs {b0[a]}*{b0[b]}')
+          ~~^^^^^^^
+KeyError: 30
+
+real	0m2.677s
+user	0m2.603s
+sys	0m0.074s
+Code de sortie Python : 1

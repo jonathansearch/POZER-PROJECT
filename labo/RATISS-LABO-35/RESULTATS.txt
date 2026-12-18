@@ -1,0 +1,19 @@
+n=12 : δ_bord ≈ 4.478
+n=16 : δ_bord ≈ 4.478
+n=20 : δ_bord ≈ 4.653
+n=24 : δ_bord ≈ 4.697
+n=28 : δ_bord ≈ 4.478
+n=32 : δ_bord ≈ 4.391
+n=40 : δ_bord ≈ 4.434
+
+part de couches non décidées : 0.0%
+recul du bord entre n=12 et n=40 : 0.044
+
+ajustement : δ_bord(n) = 3.899 + 0.843 · n^(−0.10)   (erreur 0.07424)
+ATTENTION : optimum sur une BORNE — exposant non identifié.
+
+BILAN : 12/15 contrôles réussis ; 3 échec(s).
+ÉCHEC: A n=12: taux non monotone [0.95, 0.78, 0.85, 0.62, 0.35, 0.4]
+ÉCHEC: A n=24: taux non monotone [0.95, 0.7, 0.47, 0.25, 0.17, 0.28]
+ÉCHEC: C: recul 0.044
+Code de sortie : 1

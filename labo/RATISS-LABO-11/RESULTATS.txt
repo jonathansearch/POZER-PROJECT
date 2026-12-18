@@ -1,0 +1,9 @@
+Programmes fixés : 22 ; erreurs attendues : 8
+Non-régression : 64 graphes, 516 triangles, 49 valeurs de n
+
+BILAN : 1868/1868 contrôles réussis ; 0 échec(s).
+
+real	0m0.228s
+user	0m0.219s
+sys	0m0.009s
+Code de sortie Python : 0

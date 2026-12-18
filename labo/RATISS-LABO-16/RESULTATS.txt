@@ -1,0 +1,29 @@
+Lot A : identité binomiale Σ_{i≤n}C(k,i) vs 2^k, n=1..10, k=1..14
+Lot B : arbre linéaire de profondeur W−1 sur W points, W=2..12
+Lot C : semi-algébriques de R, W ≤ kd+1, d,k ≤ 4, 5 variantes
+
+Table des trois régimes (borne la plus forte) :
+ n | W | k (comptage) | k (arrangement) | régime
+ 1 | 4 | 2 | 3 | linéaire
+ 1 | 12 | 4 | 11 | linéaire
+ 1 | 100 | 7 | 99 | linéaire
+ 1 | 10000 | 14 | 9999 | linéaire
+ 2 | 4 | 2 | 2 | logarithmique
+ 2 | 12 | 4 | 5 | polynomial
+ 2 | 100 | 7 | 14 | polynomial
+ 2 | 10000 | 14 | 141 | polynomial
+ 3 | 4 | 2 | 2 | logarithmique
+ 3 | 12 | 4 | 4 | logarithmique
+ 3 | 100 | 7 | 9 | polynomial
+ 3 | 10000 | 14 | 40 | polynomial
+ 5 | 4 | 2 | 2 | logarithmique
+ 5 | 12 | 4 | 4 | logarithmique
+ 5 | 100 | 7 | 7 | logarithmique
+ 5 | 10000 | 14 | 18 | polynomial
+ 8 | 4 | 2 | 2 | logarithmique
+ 8 | 12 | 4 | 4 | logarithmique
+ 8 | 100 | 7 | 7 | logarithmique
+ 8 | 10000 | 14 | 14 | logarithmique
+
+BILAN : 242/242 contrôles réussis ; 0 échec(s).
+Code de sortie : 0

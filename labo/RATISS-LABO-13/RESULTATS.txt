@@ -1,0 +1,10 @@
+Lot A : 210 multensembles, 648 trinômes (moteur 03), 5 + 6 puissances, 20 textes
+Lot B : motifs de signes n<=10, ordres n<=7, combiné n<=5, additivité n<=10
+Lot C : borne contre insertion et fusion pour n = 2..16
+
+BILAN : 990/990 contrôles réussis ; 0 échec(s).
+
+real	0m0.171s
+user	0m0.163s
+sys	0m0.007s
+Code de sortie Python : 0

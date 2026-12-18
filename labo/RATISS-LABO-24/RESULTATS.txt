@@ -1,0 +1,23 @@
+ n | chemin  | transferts | grille  | 3sat   | hamiltonien | table
+ 2 |    4.000 |    0.768 |    1.000 |   36.000 |    8.000 |    2.000 |
+ 4 |    6.000 |    0.689 |    0.625 |   48.000 |    8.000 |    4.000 |
+ 8 |   10.667 |    0.599 |    0.375 |   60.000 |    8.000 |   32.000 |
+12 |   13.389 |    0.565 |    0.250 |   60.000 |    8.000 |  341.333 |
+16 |   20.000 |    0.548 |    0.219 |   72.000 |    8.000 | 4096.000 |
+20 |   23.138 |    0.538 |    0.175 |   72.000 |    8.000 | 52428.800 |
+21 |   23.905 |    0.537 |    0.167 |   72.000 |    8.000 | 99864.381 |
+
+Régime à n = 21 :
+  chemin       ρ =   23.905  → explicite
+  transferts   ρ =    0.537  → succinct
+  grille       ρ =    0.167  → succinct
+  3sat         ρ =   72.000  → explicite
+  hamiltonien  ρ =    8.000  → explicite
+  table        ρ = 99864.381  → explicite
+
+BILAN : 210/210 contrôles réussis ; 0 échec(s).
+
+real	0m0.014s
+user	0m0.009s
+sys	0m0.004s
+Code de sortie : 0

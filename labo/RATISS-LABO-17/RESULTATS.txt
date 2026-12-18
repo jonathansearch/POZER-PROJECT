@@ -1,0 +1,20 @@
+A : m points sur une droite, m=2..30 — serré exactement
+B : grille t×t, t=2..20 — serré à un facteur 2
+C : grille t³, t=2..10 — serré à un facteur 2
+D : n=1..6, t=2..8 — facteur général
+
+ t | m=t² | k_min | construction 2(t−1) | rapport
+ 2 | 4 | 2 | 2 | 1.00
+ 3 | 9 | 4 | 4 | 1.00
+ 4 | 16 | 5 | 6 | 1.20
+ 5 | 25 | 7 | 8 | 1.14
+ 10 | 100 | 14 | 18 | 1.29
+ 15 | 225 | 21 | 28 | 1.33
+ 20 | 400 | 28 | 38 | 1.36
+
+BILAN : 226/226 contrôles réussis ; 0 échec(s).
+
+real	0m0.744s
+user	0m0.739s
+sys	0m0.004s
+Code de sortie : 0

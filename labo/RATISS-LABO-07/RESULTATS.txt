@@ -1,0 +1,12 @@
+carré: H0+=((0, None),) H1+=((0, None),) nulles=3 β0=[1, 1, 1] β1=[1, 1, 1]
+carré+diag1: H0+=((0, None),) H1+=((0, 1),) nulles=4 β0=[1, 1, 1] β1=[1, 0, 0]
+pentagone+corde2: H0+=((0, None),) H1+=((0, None),) nulles=5 β0=[1, 1, 1] β1=[1, 1, 1]
+deux carrés reliés: H0+=((0, None),) H1+=((0, None), (0, None)) nulles=7 β0=[1, 1, 1] β1=[2, 2, 2]
+triangle: H0+=((0, None),) H1+=() nulles=3 β0=[1, 1, 1] β1=[0, 0, 0]
+K4: H0+=((0, None),) H1+=() nulles=6 β0=[1, 1, 1] β1=[0, 0, 0]
+carré+2diag2: H0+=((0, None),) H1+=((0, 2),) nulles=5 β0=[1, 1, 1] β1=[1, 1, 0]
+
+Lot B : 64 graphes ; classes H1 tuées par le remplissage = 31 ; graphes contenant un triangle = 23
+
+BILAN : 3611/3611 contrôles réussis ; 0 échec(s).
+Code de sortie Python : 0

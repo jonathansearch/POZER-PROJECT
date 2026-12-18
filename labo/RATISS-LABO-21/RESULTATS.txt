@@ -1,0 +1,13 @@
+Loi 1 (β à ε=1) — valeurs distinctes, collisions mixtes :
+  loi1 :   9 valeurs distinctes sur 256, 0 collision(s) mixte(s)
+  loi2 :   7 valeurs distinctes sur 256, 1 collision(s) mixte(s)
+  loi3 :  13 valeurs distinctes sur 256, 1 collision(s) mixte(s)
+
+Classement par pouvoir de distinction : loi3 > loi1 > loi2
+
+BILAN : 768/768 contrôles réussis ; 0 échec(s).
+
+real	0m0.058s
+user	0m0.053s
+sys	0m0.004s
+Code de sortie : 0

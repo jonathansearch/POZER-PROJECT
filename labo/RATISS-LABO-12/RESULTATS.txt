@@ -1,0 +1,10 @@
+Lot A : 16 grilles ; Lot B : 15 multipartis ; Lot C : octaèdre ; Lot D : 126 nuages ; Lot E : filtration explicite
+
+Diagnostic P_sig sur les nuages : cas avec plus d'une barre finie = 0/126 ; argmax différent = 0/126
+
+BILAN : 638/638 contrôles réussis ; 0 échec(s).
+
+real	0m0.108s
+user	0m0.100s
+sys	0m0.008s
+Code de sortie Python : 0

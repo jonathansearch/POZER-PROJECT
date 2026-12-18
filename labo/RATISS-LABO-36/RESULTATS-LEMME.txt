@@ -1,0 +1,5 @@
+composantes maximales observées dans un demi-espace : 1
+aucune : les points du cube dans un demi-espace sont TOUJOURS connexes
+
+BILAN : 11992/11992 contrôles réussis ; 0 échec(s).
+Code de sortie : 0

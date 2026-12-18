@@ -1,0 +1,9 @@
+Lot A : 200 valeurs de m ; H_m = K_φ(m) vérifié
+Lot B : 199 valeurs de n ; formule close vérifiée
+
+BILAN : 399/399 contrôles réussis ; 0 échec(s).
+
+real	0m2.856s
+user	0m2.808s
+sys	0m0.048s
+Code de sortie Python : 0

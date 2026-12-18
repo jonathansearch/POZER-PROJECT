@@ -1,0 +1,9 @@
+Lot A : 199 valeurs de n ; décomposition β1 vérifiée
+Lot B : 199 valeurs de n ; Classe_g(n) ≅ H_(n/g) vérifié
+
+BILAN : 398/398 contrôles réussis ; 0 échec(s).
+
+real	0m5.823s
+user	0m5.731s
+sys	0m0.091s
+Code de sortie Python : 0

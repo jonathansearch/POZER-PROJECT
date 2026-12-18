@@ -1,0 +1,29 @@
+invariant     | accord + | accord de signe | verdict
+lam2          |  0 / 15 |  6 / 15 | tombé
+grappes       |  5 / 15 |  8 / 15 | SURVIT
+plus_grande   |  3 / 15 |  8 / 15 | SURVIT
+etalement     |  4 / 15 |  9 / 15 | SURVIT
+vide          |  1 / 15 |  3 / 15 | tombé
+backbone      |  6 / 15 |  7 / 15 | tombé
+
+détail (T1/T2) :
+  n=10 δ=2.5 : lam2=-0.49/-0.32  grappes=+0.38/+0.13  plus_grande=-0.66/-0.26  etalement=+0.47/+0.17  vide=+0.08/-0.17  backbone=+0.20/+0.13
+  n=10 δ=3.0 : lam2=+0.20/-0.39  grappes=-0.54/-0.09  plus_grande=-0.13/-0.12  etalement=+0.71/+0.24  vide=+0.70/+0.11  backbone=-0.65/-0.00
+  n=10 δ=3.5 : lam2=-0.13/-0.37  grappes=+0.23/-0.15  plus_grande=-0.59/+0.15  etalement=+0.48/-0.23  vide=+0.45/-0.29  backbone=-0.53/+0.27
+  n=11 δ=2.5 : lam2=-0.31/-0.47  grappes=-0.01/+0.30  plus_grande=-0.21/-0.13  etalement=+0.06/+0.05  vide=+0.25/-0.20  backbone=-0.16/+0.30
+  n=11 δ=3.0 : lam2=-0.23/+0.31  grappes=+0.30/+0.29  plus_grande=-0.02/-0.23  etalement=-0.53/-0.66  vide=-0.40/-0.09  backbone=+0.57/+0.59
+  n=11 δ=3.5 : lam2=+0.19/-0.20  grappes=-0.21/+0.09  plus_grande=+0.57/+0.12  etalement=-0.59/-0.44  vide=-0.28/-0.10  backbone=+0.32/+0.18
+  n=12 δ=2.5 : lam2=-0.45/-0.53  grappes=+0.67/+0.07  plus_grande=-0.12/+0.03  etalement=+0.21/-0.02  vide=-0.27/+0.50  backbone=+0.52/+0.06
+  n=12 δ=3.0 : lam2=+0.31/+0.03  grappes=+0.21/-0.04  plus_grande=-0.15/+0.11  etalement=-0.03/+0.30  vide=-0.11/+0.28  backbone=-0.10/-0.06
+  n=12 δ=3.5 : lam2=+0.49/+0.05  grappes=-0.02/-0.62  plus_grande=+0.10/+0.84  etalement=-0.49/-0.10  vide=-0.35/+0.15  backbone=+0.37/-0.15
+  n=13 δ=2.5 : lam2=+0.00/-0.39  grappes=-0.07/-0.49  plus_grande=-0.05/+0.61  etalement=-0.11/-0.77  vide=-0.17/+0.07  backbone=+0.25/-0.08
+  n=13 δ=3.0 : lam2=-0.02/+0.20  grappes=-0.11/+0.29  plus_grande=+0.01/+0.05  etalement=+0.01/+0.06  vide=+0.26/-0.27  backbone=-0.23/+0.35
+  n=13 δ=3.5 : lam2=-0.20/-0.35  grappes=+0.38/-0.01  plus_grande=+0.38/+0.45  etalement=-0.33/-0.43  vide=-0.66/+0.05  backbone=+0.33/+0.51
+  n=14 δ=2.5 : lam2=-0.35/-0.07  grappes=+0.55/+0.75  plus_grande=-0.40/-0.53  etalement=+0.49/+0.48  vide=-0.03/-0.01  backbone=+0.18/-0.04
+  n=14 δ=3.0 : lam2=+0.27/-0.17  grappes=+0.37/+0.37  plus_grande=-0.19/-0.42  etalement=+0.25/-0.21  vide=+0.13/-0.40  backbone=+0.19/+0.70
+  n=14 δ=3.5 : lam2=+0.20/-0.03  grappes=-0.26/-0.11  plus_grande=+0.33/+0.04  etalement=-0.21/+0.11  vide=-0.10/-0.03  backbone=+0.29/+0.00
+
+SURVIVANTS : ['grappes', 'plus_grande', 'etalement']
+
+BILAN : 432/432 contrôles réussis ; 0 échec(s).
+Code de sortie : 0

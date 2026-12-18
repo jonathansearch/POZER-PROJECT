@@ -1,0 +1,20 @@
+invariant | cellules concordantes (même signe, 2 thermomètres) | verdict
+delta     |  0 /  6 | tombé
+ecart     |  1 /  6 | tombé
+bord      |  0 /  6 | tombé
+purs      |  2 /  6 | tombé
+gel16     |  1 /  6 | tombé
+maxocc    |  2 /  6 | tombé
+
+détail par cellule (T1 / T2) :
+  n=12 δ=3.0 : delta=+0.00/+0.00  ecart=+0.00/+0.62  bord=+0.00/+0.00  purs=+0.09/+0.35  gel16=+0.14/+0.01  maxocc=+0.13/+0.59
+  n=12 δ=3.5 : delta=+0.00/+0.00  ecart=+0.08/-0.51  bord=+0.00/+0.00  purs=+0.76/+0.32  gel16=+0.20/-0.21  maxocc=-0.34/-0.64
+  n=14 δ=3.0 : delta=+0.00/+0.00  ecart=-0.20/+0.24  bord=+0.00/+0.00  purs=+0.00/+0.00  gel16=-0.35/-0.63  maxocc=-0.45/+0.57
+  n=14 δ=3.5 : delta=+0.00/+0.00  ecart=+0.06/-0.18  bord=+0.00/+0.00  purs=+0.00/+0.00  gel16=-0.12/-0.24  maxocc=-0.03/+0.25
+  n=16 δ=3.0 : delta=+0.00/+0.00  ecart=+0.32/-0.29  bord=+0.00/+0.00  purs=+0.31/+0.00  gel16=-0.06/-0.37  maxocc=+0.10/-0.40
+  n=18 δ=3.0 : delta=+0.00/+0.00  ecart=+0.19/+0.81  bord=+0.00/+0.00  purs=-0.08/+0.08  gel16=+0.29/+0.58  maxocc=+0.29/+0.71
+
+SURVIVANTS : aucun
+
+BILAN : 161/161 contrôles réussis ; 0 échec(s).
+Code de sortie : 0

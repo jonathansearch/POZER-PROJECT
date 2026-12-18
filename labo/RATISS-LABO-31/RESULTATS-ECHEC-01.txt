@@ -1,0 +1,15 @@
+invariant     | accord 2 thermomètres | verdict
+lam2          |  0 /  1 | tombé
+grappes       |  0 /  1 | tombé
+plus_grande   |  0 /  1 | tombé
+etalement     |  0 /  1 | tombé
+vide          |  0 /  1 | tombé
+backbone      |  0 /  1 | tombé
+
+détail (T1/T2) :
+  n=13 δ=3.5 : lam2=-0.83/-0.16  grappes=-0.08/-0.61  plus_grande=-0.23/+0.85  etalement=+0.68/-0.39  vide=+0.50/-0.39  backbone=-0.08/+0.87
+
+SURVIVANTS : aucun
+
+BILAN : 186/186 contrôles réussis ; 0 échec(s).
+Code de sortie : 0

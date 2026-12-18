@@ -1,0 +1,11 @@
+Lot A : graphe des transferts libre (N=3..40) et restreint (N=3..60)
+Lot B : demi-rotation, identité binaire, composition (455 triplets)
+Lot C : voyageur à 4 villes, deux instances de contour 76
+Lot D : poignées de main et marche vers le deuxième bout (N=3..30)
+
+BILAN : 1253/1253 contrôles réussis ; 0 échec(s).
+
+real	0m1.433s
+user	0m1.413s
+sys	0m0.019s
+Code de sortie Python : 0
