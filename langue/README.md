@@ -175,6 +175,7 @@ sont les points** dans cette section, ce qui y a été calculé, et son statut.
 | **géométrie** | polygones exacts, remplissage, indice | remplissage, indice, unités, graphe multiplicatif | `[CALCULÉ]` |
 | **topologie** | sommets de complexes | persistance, `β₀ β₁ β₂`, Euler, contractilité | `[CALCULÉ]` |
 | **coût** | villes, distances | le voyageur à 4 villes, les trois circuits exacts | `[CALCULÉ]` — **la méthode ne résout pas** |
+| **multiplication / rotation** | chiffres, axes, retenue | la table tourne de 45°, les anti-diagonales sont les axes, **`𝟙` = la retenue** ; la valeur est conservée | `[CALCULÉ]` — `47 × 83` démonté, jusqu'à 512 chiffres |
 | **jeux** | candidats d'une grille | sudoku : le **gel** mesure la difficulté (`ρ = −0,999`) ; **P vs NP = lire (27) vs fermer (0 → 142)** — voir `jeux/p-vs-np-sudoku/` | `[CALCULÉ]` |
 
 **Ce que le tableau montre :** les jeux sont **une ligne sur six**. La section binaire est **une
@@ -228,6 +229,6 @@ Reprises de la feuille de route de Jonathan :
 | comment deux demi-rotations se composent | **ouvert** — et en tension avec la moitié (deux moitiés font des quarts) |
 | ce qu'une couche contient, ce qui distingue les échelles | **ouvert** |
 | ce que l'on conserve en mémoire quand on retire une couche | **ouvert** |
-| ce que `𝟙` fait concrètement dans le calcul | **ouvert** |
+| ce que `𝟙` fait concrètement dans le calcul | **tranché dans la section multiplication** : `𝟙` **est la retenue** (le reste de `÷ 10`), il ne se distribue pas dans son axe, il change d'axe — voir `labo/RATISS-LABO-42/` |
 | la règle qui associe les hyper-triangles aux distances du voyageur | **ouvert** — c'est le premier objectif concret |
 | le sens précis du mot « dimension » | **ouvert** |

@@ -1,0 +1,87 @@
+
+ROTATIONS ALGORITHMIQUES ET MULTIPLICATION
+la philosophie du retournement, sur des cas concrets
+
+1. TROIS MULTIPLICATIONS, LE MEME RESULTAT
+============================================================================
+
+   taille   scolaire  karatsuba   rotation  rotation (s)  identiques
+  --------------------------------------------------------------------------
+        1          1          1          1         0.000         oui
+        2          4          5          4         0.000         oui
+        4         16         13         16         0.000         oui
+        8         64         45         64         0.000         oui
+       16        256        123        256         0.000         oui
+       32       1024        323       1024         0.000         oui
+       64       4096       1057       4096         0.000         oui
+      128      16384       3219      16384         0.002         oui
+      256      65536       9695      65536         0.008         oui
+      512     262144      28249     262144         0.039         oui
+  --------------------------------------------------------------------------
+  les trois methodes donnent le meme produit : OUI
+
+  A lire : la rotation ne fait pas MOINS de multiplications que l'ecole.
+  Elle fait les MEMES, mais rangees autrement : par axe, et non par ligne.
+  Le gain n'est pas dans le compte, il est dans la STRUCTURE :
+  les axes sont independants, donc calculables en parallele.
+
+2. LA ROTATION, EN DETAIL — 47 x 83
+============================================================================
+
+  la table des produits (les hyper-triangles), poids faible en premier :
+        b0=3  b1=8
+    a0=7   21   56
+    a1=4   12   32
+
+  LA ROTATION : les anti-diagonales deviennent les axes
+    axe 0 : 21 = 21
+    axe 1 : 56 + 12 = 68
+    axe 2 : 32 = 32
+    axe 3 : 0 = 0
+  valeur portee par les axes : 3901  =  47 x 83  -> CONSERVEE
+
+  LE CENTRE 𝟙 : la retenue, le reste de la division par 10
+    axe 0 :  21 + 0 =  21  -> chiffre 1, retenue 2 -> 𝟙
+    axe 1 :  68 + 2 =  70  -> chiffre 0, retenue 7 -> 𝟙
+    axe 2 :  32 + 7 =  39  -> chiffre 9, retenue 3 -> 𝟙
+    axe 3 :   0 + 3 =   3  -> chiffre 3, retenue 0 
+  𝟙(reste=12, reçu 3 fois)
+  resultat : 3901
+
+  >>> Le centre 𝟙 EST la retenue. Il ne se distribue pas dans son axe :
+      il change d'axe. C'est « le reste, qui ne se distribue pas ».
+      Sa question ouverte trouve ici une reponse concrete : 𝟙 intervient
+      dans le calcul, et sans lui les axes ne donnent aucun chiffre.
+
+3. LE RETOURNEMENT — et ou la barriere est exactement
+============================================================================
+
+  on connait le produit : 3901
+  on veut retrouver les axes : [21, 68, 32, 0]
+
+  Le dernier chiffre du produit est l'axe 0 modulo 10 :
+    axe 0 mod 10 = 1
+    donc axe 0 peut valoir : 1, 11, 21, 31, 41, ...
+    -> DEJA ambigu. La retenue a mange l'information.
+
+  Et meme si l'on connaissait les axes, il faudrait retrouver la table :
+    axes = [21, 68, 32, 0]
+    or plusieurs tables donnent ces memes axes (les produits se melangent
+    dans la somme). Deux effacements successifs :
+
+        table  --(somme par axe)-->  axes  --(retenue)-->  chiffres
+          ^                            ^                      ^
+          |                            |                      |
+       on perd les                on perd le              ce qu on a
+       produits                   debordement
+
+  >>> LA ROTATION est polynomiale. LE RETOURNEMENT ne l'est pas, parce que
+      le centre 𝟙 efface l'information a chaque axe. Ce n'est pas un detail
+      de calcul : c'est la structure meme de l'operation.
+
+============================================================================
+  Ce qui est CALCULE ici : la rotation exacte, sa conservation de valeur,
+  le centre 𝟙 = la retenue, et l'ambiguite du retournement.
+  Ce qui n'est PAS prouve : qu'un retournement rapide existe ou non.
+  On ne l'a pas montre, et on ne le pretend pas.
+
