@@ -25,12 +25,12 @@ applications/
 |---|---|---|---|
 | **règles métier** | contraintes d'entreprise | **MUS ≈ 4 règles** (la contradiction est locale) · bord à `δ ≈ 1,5` · MSC | ✅ prototype |
 | **dépendances** | contraintes logicielles | **formule exacte** `P = 1 − (1/V)^(R−1)` · MUS = 2 · la panne vient de la **structure** | ✅ prototype |
+| **tests `t-wise`** | contraintes industrielles | `20` tests au lieu de `59 049` (**2 952×**) · glouton à `≈ 1,9×` du plancher · **`t=3` = couvrir les triangles** | ✅ prototype |
 
 ### Prévu
 
 | application | section | ce que la langue devrait apporter |
 |---|---|---|
-| **tests combinatoires** | contraintes industrielles | triangles = contraintes · couverture `t-wise` minimale |
 
 ## Pourquoi ces applications et pas d'autres
 
