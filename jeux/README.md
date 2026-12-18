@@ -32,6 +32,7 @@ jeux/
 |---|---|---|---|
 | **sudoku** | grilles logiques | le **gel** mesure la difficulté (`ρ = −0,999`) ; le nombre d'indices ne prédit rien | ✅ prototype |
 | **mastermind** | déduction | le **diamètre** mesure la difficulté (`ρ = +0,820`) ; le gel est **tardif** | ✅ prototype |
+| **kakuro** | quantités (sommes) | **unicité ⟺ gel total** ; la disposition commande tout ; **pas de zone de viscosité** | ✅ prototype |
 
 ### Prévu
 
@@ -39,7 +40,6 @@ jeux/
 |---|---|---|
 | logigrammes | grilles logiques | gel et unicité ; difficulté par propagation |
 | nonogrammes | grilles logiques | idem, avec des contraintes de ligne |
-| kakuro | grilles arithmétiques | contraintes de somme ; bord d'impossibilité |
 | **règles métier** | contraintes d'entreprise | contradictions, champs forcés, ensemble minimal à retirer |
 | **dépendances** | contraintes logicielles | sous-ensemble conflictuel minimal |
 | tests combinatoires | contraintes industrielles | couverture `t-wise` minimale |

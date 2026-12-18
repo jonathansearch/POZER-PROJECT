@@ -1,0 +1,6 @@
+=== ratiss-puzzles : kakuro ===
+
+sommes : [6, 9, 6, 9, 14, 13, 16, 11, 6]
+  solutions : 1 | gel : 1.000 | branchements : 0
+  solution  : [5, 1, 1, 8, 9, 5, 7, 6]
+Code de sortie : 0
