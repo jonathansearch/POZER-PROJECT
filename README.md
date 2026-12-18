@@ -112,6 +112,9 @@ L'archive brute : 36 dossiers de campagne, avec empreintes `sha256`, résultats 
 | **le gel mesure la difficulté (sudoku)** | `[CALCULÉ]` — `ρ = −0,999` |
 | **le diamètre mesure la difficulté (mastermind)** | `[CALCULÉ]` — `ρ = +0,820` |
 | **la bonne mesure dépend de la section** | `[CALCULÉ]` — 3 jeux, 3 réponses |
+| **MUS ≈ 4 règles** (règles métier) | `[CALCULÉ]` — la contradiction est locale |
+| **`P(conflit) = 1 − (1/V)^(R−1)`** (dépendances) | `[CALCULÉ]` — formule vérifiée |
+| **2 952×** moins de tests (`t-wise`) | `[CALCULÉ]` |
 | **le pont `W ≤ 2^k`** | **`[RÉFUTÉ]`** |
 | tout invariant de difficulté de la section binaire | `[RÉFUTÉ]` |
 
@@ -129,12 +132,19 @@ L'archive brute : 36 dossiers de campagne, avec empreintes `sha256`, résultats 
 ## Démarrage rapide
 
 ```bash
+# rejouer TOUT le depot, en une commande
+python3 verifier.py
+
 # lire la langue
 cat langue/README.md
 
-# la section jeux
+# une section
 cd jeux/sudoku && python3 sudoku.py
+cd applications/regles-metier && python3 base_iam.py
 ```
+
+`verifier.py` lance chaque module du dépôt et rapporte les échecs. **C'est la garantie que le
+dépôt est rejouable**, pas seulement rangé.
 
 ---
 

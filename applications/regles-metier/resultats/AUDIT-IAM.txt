@@ -1,0 +1,52 @@
+RAPPORT DE COHERENCE DE LA BASE DE REGLES
+==========================================
+26 regles, 18 faits.
+
+VERDICT : la base est CONTRADICTOIRE.
+
+Contradictions minimales trouvees : 5
+  [1] (7 regles)
+      R3: editeur -> ecrire (poids 10)
+      R10: prestataire -> interdit ecrire (poids 10)
+      R14: ecrire et non_ecrire incompatibles (poids 10)
+      R18: Alice a le role prestataire (poids 1)
+      R1018: Alice_prestataire -> prestataire (poids 10)
+      R19: Bob a le role editeur (poids 1)
+      R1019: Bob_editeur -> editeur (poids 10)
+  [2] (7 regles)
+      R3: editeur -> ecrire (poids 10)
+      R12: auditeur -> interdit ecrire (poids 10)
+      R14: ecrire et non_ecrire incompatibles (poids 10)
+      R19: Bob a le role editeur (poids 1)
+      R1019: Bob_editeur -> editeur (poids 10)
+      R20: Bob a le role auditeur (poids 1)
+      R1020: Bob_auditeur -> auditeur (poids 10)
+  [3] (7 regles)
+      R5: admin -> ecrire (poids 10)
+      R10: prestataire -> interdit ecrire (poids 10)
+      R14: ecrire et non_ecrire incompatibles (poids 10)
+      R17: Alice a le role admin (poids 1)
+      R1017: Alice_admin -> admin (poids 10)
+      R18: Alice a le role prestataire (poids 1)
+      R1018: Alice_prestataire -> prestataire (poids 10)
+  [4] (7 regles)
+      R5: admin -> ecrire (poids 10)
+      R12: auditeur -> interdit ecrire (poids 10)
+      R14: ecrire et non_ecrire incompatibles (poids 10)
+      R17: Alice a le role admin (poids 1)
+      R1017: Alice_admin -> admin (poids 10)
+      R20: Bob a le role auditeur (poids 1)
+      R1020: Bob_auditeur -> auditeur (poids 10)
+  [5] (7 regles)
+      R6: admin -> supprimer (poids 10)
+      R11: prestataire -> interdit supprimer (poids 10)
+      R16: supprimer et non_supprimer incompatibles (poids 10)
+      R17: Alice a le role admin (poids 1)
+      R1017: Alice_admin -> admin (poids 10)
+      R18: Alice a le role prestataire (poids 1)
+      R1018: Alice_prestataire -> prestataire (poids 10)
+
+CORRECTION DE POIDS MINIMAL (cout total 2) :
+  - retirer R17: Alice a le role admin (poids 1)
+  - retirer R19: Bob a le role editeur (poids 1)
+Code de sortie : 0

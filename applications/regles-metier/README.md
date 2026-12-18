@@ -64,6 +64,53 @@ vous avez probablement une contradiction — et elle tient en 4 règles. »*
 
 Plus la base est dense, plus il faut **retirer** de règles pour la réparer.
 
+## Le produit : un **rapport d'audit**, pas du code
+
+`base_iam.py` — une base IAM réaliste : `5` rôles, `3` utilisateurs, `26` règles, `18` faits.
+Coût déclaré : **retirer une affectation utilisateur coûte `1`**, **toucher une règle de rôle
+coûte `10`**.
+
+```text
+RAPPORT DE COHERENCE DE LA BASE DE REGLES
+==========================================
+26 regles, 18 faits.
+
+VERDICT : la base est CONTRADICTOIRE.
+
+Contradictions minimales trouvees : 5
+  [1] (7 regles)  editeur->ecrire · prestataire interdit ecrire · Alice prestataire · Bob editeur
+  [2] (7 regles)  editeur->ecrire · auditeur interdit ecrire · Bob editeur · Bob auditeur
+  [3] (7 regles)  admin->ecrire · prestataire interdit ecrire · Alice admin · Alice prestataire
+  [4] (7 regles)  admin->ecrire · auditeur interdit ecrire · Alice admin · Bob auditeur
+  [5] (7 regles)  admin->supprimer · prestataire interdit supprimer · Alice admin · Alice prestataire
+
+CORRECTION DE POIDS MINIMAL (cout total 2) :
+  - retirer R17: Alice a le role admin
+  - retirer R19: Bob a le role editeur
+```
+
+> **`5` contradictions, une correction de coût `2`, et on ne touche à aucune règle de rôle.**
+
+**Ce que l'auditeur lit** : *Alice est admin **et** prestataire ; Bob est editeur **et** auditeur ;
+retirez ces deux affectations et la base redevient cohérente.* **Trois lignes, pas un dump.**
+
+### Pourquoi le poids compte
+
+| correction | coût |
+|---|---|
+| retirer `Alice admin` + `Bob editeur` | **2** |
+| retirer la règle `admin → ecrire` | 10 |
+| retirer la règle `prestataire interdit ecrire` | 10 |
+
+**Sans poids, l'outil proposerait de changer une règle métier. Avec les poids, il propose de
+retirer une affectation.** C'est la différence entre un outil juste et un outil utilisable.
+
+### Tous les MUS, pas un seul
+
+`tous_les_mus` énumère **toutes** les contradictions minimales. Ici : **`5`**, alors que
+l'algorithme par suppression n'en rend qu'**une**. Un auditeur doit les voir toutes : corriger la
+première peut révéler la deuxième.
+
 ## Le cas réel, pas à pas
 
 ```text
@@ -99,18 +146,19 @@ l'interdit ; retirez R6.* **Aucun outil de règles courant ne donne ça.**
 
 | fichier | rôle |
 |---|---|
-| `regles.py` | DPLL, `sat`, `gel`, `mus`, `msc`, et le petit langage de règles |
+| `regles.py` | `sat`, `gel`, `mus`, `msc`, **`tous_les_mus`**, **`msc_pondere`**, **`rapport_audit`** |
+| `base_iam.py` | la base IAM réaliste (`26` règles, `18` faits, `5` contradictions) |
 | `mesure.py` | campagne : le bord d'impossibilité, MUS et MSC |
 | `resultats/DEMO.txt` | le cas IAM complet |
 | `resultats/MESURE.txt` | la campagne (10 points × 40 bases) |
+| `resultats/AUDIT-IAM.txt` | le rapport d'audit complet de la base IAM |
 
 ## Limites, dites franchement
 
 - les bases testées sont **aléatoires** : une vraie base IAM est **structurée** (rôles en couche,
   héritage), donc les chiffres exacts différeront ;
 - le `MUS` est **un** ensemble minimal, pas **tous** : il peut y en avoir plusieurs ;
-- pas encore de **priorité** entre règles (« cette règle est plus importante que celle-là ») —
-  c'est ce qui manque pour un vrai produit.
+- les **poids** sont déclarés à la main : c'est une décision humaine, pas un calcul.
 
 ## Ce qui reste à faire
 
@@ -118,5 +166,6 @@ l'interdit ; retirez R6.* **Aucun outil de règles courant ne donne ça.**
 |---|---|
 | tester sur une **vraie** base IAM (rôles, héritage) | ⏳ |
 | énumérer **tous** les MUS, pas un seul | ⏳ |
-| règles **pondérées** (retirer la moins importante) | ⏳ |
-| sortie lisible pour un auditeur (pas du code) | ⏳ |
+| règles **pondérées** | ✅ fait (`msc_pondere`) |
+| sortie lisible pour un auditeur | ✅ fait (`rapport_audit`) |
+| **tous** les MUS | ✅ fait (`tous_les_mus`) |

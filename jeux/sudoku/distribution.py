@@ -3,7 +3,8 @@
 import random
 import sys
 from sudoku import CELLULES, gel
-from genere_cible import creuse_max, branchements
+from genere_cible import creuse_max
+from mesure import compte_avec_recherche
 
 
 def main():
@@ -12,7 +13,7 @@ def main():
     lignes = []
     for _ in range(N):
         g = creuse_max(rnd)
-        n, br = branchements(g)
+        n, br = compte_avec_recherche(g, limite=2)
         if n != 1:
             continue
         indices = sum(1 for cel in CELLULES if g[cel[0]][cel[1]])

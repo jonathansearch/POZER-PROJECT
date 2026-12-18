@@ -135,10 +135,11 @@ def msc_avec(objets, fixes):
 
 
 class Regle:
-    def __init__(self, ident, texte, clauses):
+    def __init__(self, ident, texte, clauses, poids=1):
         self.ident = ident
         self.texte = texte
         self.clauses = clauses
+        self.poids = poids
 
     def __repr__(self):
-        return f'R{self.ident}: {self.texte}'
+        return f'R{self.ident}: {self.texte} (poids {self.poids})'
