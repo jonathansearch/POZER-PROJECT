@@ -1,0 +1,15 @@
+98 puzzles UNIQUES generes
+
+indices | gel   | branchements | combien
+--------+-------+--------------+--------
+      9 | 0.695 |         0.88 |       8
+     10 | 0.936 |         0.08 |      36
+     11 | 0.977 |         0.10 |      40
+     12 | 0.924 |         0.21 |      14
+
+gel : min 0.12, median 1.00, max 1.00
+puzzles ou le gel est TOTAL (1.000) : 88/98
+puzzles sans aucun branchement      : 88/98
+correlation (indices, branchements) : -0.111
+correlation (gel, branchements)     : -0.997
+Code de sortie : 0

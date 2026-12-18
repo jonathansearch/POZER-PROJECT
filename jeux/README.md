@@ -33,12 +33,12 @@ jeux/
 | **sudoku** | grilles logiques | le **gel** mesure la difficulté (`ρ = −0,999`) ; le nombre d'indices ne prédit rien | ✅ prototype |
 | **mastermind** | déduction | le **diamètre** mesure la difficulté (`ρ = +0,820`) ; le gel est **tardif** | ✅ prototype |
 | **kakuro** | quantités (sommes) | **unicité ⟺ gel total** ; la disposition commande tout ; **pas de zone de viscosité** | ✅ prototype |
+| **logigramme** | binaire par implication | le **gel** discrimine (`ρ = −0,997`) ; le nombre d'indices échoue ; **90 % saturés** | ✅ prototype |
 
 ### Prévu
 
 | jeu | niche | ce que la langue devrait apporter |
 |---|---|---|
-| logigrammes | grilles logiques | gel et unicité ; difficulté par propagation |
 | nonogrammes | grilles logiques | idem, avec des contraintes de ligne |
 | **règles métier** | contraintes d'entreprise | contradictions, champs forcés, ensemble minimal à retirer |
 | **dépendances** | contraintes logicielles | sous-ensemble conflictuel minimal |

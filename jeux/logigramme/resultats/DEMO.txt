@@ -1,0 +1,23 @@
+=== ratiss-puzzles : logigramme ===
+
+4 maisons, 4 categories, 16 attributs
+indices : 11 | solutions : 1 | gel : 1.000 | branchements : 0
+
+  - animal chat gauche boisson cafe
+  - boisson eau voisin animal chat
+  - boisson lait = maison 1
+  - animal chien meme couleur jaune
+  - animal chat gauche nationalite anglais
+  - nationalite japonais = maison 4
+  - nationalite espagnol = maison 1
+  - animal oiseau voisin couleur bleu
+  - animal chien gauche couleur bleu
+  - couleur bleu = maison 2
+  - nationalite anglais voisin couleur vert
+
+solution :
+  maison 1 : couleur=jaune, nationalite=espagnol, boisson=lait, animal=chien
+  maison 2 : couleur=bleu, nationalite=norvegien, boisson=the, animal=chat
+  maison 3 : couleur=rouge, nationalite=anglais, boisson=eau, animal=oiseau
+  maison 4 : couleur=vert, nationalite=japonais, boisson=cafe, animal=poisson
+Code de sortie : 0
