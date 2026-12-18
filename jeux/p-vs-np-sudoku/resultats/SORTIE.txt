@@ -1,0 +1,53 @@
+
+P vs NP DANS UN SUDOKU — LA SECTION RATISS
+==============================================================================
+
+  VÉRIFIER = LIRE les 27 sections.
+  TROUVER  = FERMER les sections : gel (gratuit) ou branchement (une couche).
+
+  grille              ind.  LECTURE  gels  trouver 1  prouver unique   solutions
+  ----------------------------------------------------------------------------
+  facile                30       27    51          0               0           1
+  moyen                 28       27    53          0               0           1
+  AI Escargot           23       27   140         10             142           1
+  17 indices            17       27    64          0               0           1
+  vide (aucun indice)     0       27    34         47               -    6.67e21*
+  ----------------------------------------------------------------------------
+  * le nombre de grilles completes a 9x9 est un resultat connu, pas calcule ici.
+
+  La colonne LECTURE ne bouge pas : 27, toujours. La grille complète est
+  vérifiée en 27 lectures, qu'elle soit facile ou impossible à trouver.
+
+  Les colonnes de BRANCHEMENTS, elles, partent de 0 et peuvent exploser :
+  c'est le prix de la FERMETURE, pas de la LECTURE.
+
+  Et « trouver UNE solution » n'est pas « prouver qu'il n'y en a qu'une ».
+  La grille vide se ferme en 47 choix ; l'enumerer est hors de portee.
+
+  A retenir : 17 indices donnent 0 branchement, 23 indices en donnent 10.
+  LE NOMBRE D'INDICES NE PREDIT PAS LE PRIX. Ce qui coute, c'est la
+  fermeture, pas le nombre de trous.
+
+==============================================================================
+UNE CELLULE ET SON T — un point sans sens propre
+
+  cellule (0, 2) : elle ne vaut rien seule.
+  son T : T(L1=6, C3=8, B1=4)  somme=18
+  candidats : [1, 2, 4]
+  => son sens vient des trois sections, pas d'elle-meme.
+
+==============================================================================
+L'INVERSION — et pourquoi la trace est obligatoire
+
+  cellules fermees : 30 -> 31 (couche posee) -> 30 (inversee)
+  masse : 243 puis 243  (toujours 243)
+
+  si l'on efface la trace, annuler() rend : False
+  => sans la trace, la couche ne se retire pas. Ce n'est pas une
+     approximation : c'est impossible.
+
+  Jonathan : « si l'on efface des informations en creant une couche, on ne
+  peut pas toujours retrouver exactement la structure precedente. »
+  Ici, la langue avait raison : la couche DOIT retenir quels candidats
+  ont ete retires. C'est exactement la question qu'il posait.
+

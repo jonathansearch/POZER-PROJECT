@@ -26,7 +26,11 @@ Il ne prouve RIEN sur P vs NP : c'est une mesure sur des cas finis.
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_RACINE = os.path.dirname(os.path.abspath(__file__))
+while not os.path.isdir(os.path.join(_RACINE, 'langue')):
+    _RACINE = os.path.dirname(_RACINE)
+sys.path.insert(0, _RACINE)
+
 from langue.moteur import T, Pole, Centre, Couche   # noqa: E402  (les objets de la langue)
 
 N = 9

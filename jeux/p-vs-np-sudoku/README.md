@@ -1,7 +1,9 @@
 # RATISS — la section SUDOKU : P vs NP
 
 **Auteur de la vision : Jonathan Evina.**
-Code : `langue/section-sudoku.py` — objets de `langue/moteur.py`, aucun encodage binaire.
+Code : `jeux/p-vs-np-sudoku/p_vs_np.py` — objets de `langue/moteur.py`, aucun encodage binaire.
+
+Lancer : `python3 jeux/p-vs-np-sudoku/p_vs_np.py`
 
 ---
 
@@ -116,7 +118,7 @@ C'est exactement ce que Jonathan demandait de préciser. **La réponse est : la 
 
 ## 6. La mesure
 
-`python3 langue/section-sudoku.py`
+`python3 jeux/p-vs-np-sudoku/p_vs_np.py`
 
 | grille | indices | **LECTURE** | gels | trouver 1 | **prouver unique** | solutions |
 |---|---|---|---|---|---|---|
