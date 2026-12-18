@@ -1,0 +1,42 @@
+
+ALLER / ALLER-RETOUR — 4 QUBITS, VERIFICATION EXACTE
+======================================================================
+
+  q0=a  q1=b  q2=resultat bas  q3=resultat haut
+  chaines lues dans l'ordre q3 q2 q1 q0
+
+   a b  a+b  ALLER attendu   obtenu  RETOUR attendu   obtenu   ok
+  ------------------------------------------------------------------
+  0 0    0           0000     0000            0000     0000  oui
+  0 1    1           0110     0110            0010     0010  oui
+  1 0    1           0101     0101            0001     0001  oui
+  1 1    2           1011     1011            0011     0011  oui
+  ------------------------------------------------------------------
+  verification exacte : TOUT CONFORME
+
+  Lecture : sur la ligne 1 1, ALLER ecrit 2 dans (q3,q2) et laisse
+  a et b intacts -> 1011. Le RETOUR remet (q3,q2) a 00 et laisse
+  a et b intacts -> 0011. Rien n'a ete perdu : c'est le point.
+
+======================================================================
+CONTROLE DE CONVENTION — a faire passer sur le QPU en premier
+
+  circuit : X sur q3 seulement, tout le reste a 0
+  etat exact : 1000
+  si le QPU renvoie autre chose que 1000, sa convention differe
+  et il faut retourner les chaines avant toute interpretation.
+
+======================================================================
+BUDGET DE QUBITS — 47 + 83 tient-il sur Garnet (20 qubits) ?
+
+  a = 47  -> 6 bits
+  b = 83  -> 7 bits
+  somme   -> 8 bits
+  total naif : 6 + 7 + 8 = 21 qubits
+  Garnet     : 20 qubits
+  -> NE TIENT PAS (marge -1)
+
+  Il faut donc un schema qui reutilise des qubits, ou une autre
+  facon de conserver les entrees. A construire et compiler avant
+  de promettre quoi que ce soit.
+

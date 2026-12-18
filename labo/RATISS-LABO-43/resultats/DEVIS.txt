@@ -1,0 +1,30 @@
+
+DEVIS — TIR SUR QPU
+========================================================================
+  machine          : IQM Garnet (garnet)
+  circuits         : 8
+  tirs par circuit : 1024
+  tirs au total    : 8192
+  qubits par circuit : 4
+  portes au total  : 76
+
+           circuit  portes  profondeur   attendu
+  --------------------------------------------------------------------
+        aller_a0b0       7           4      0000
+       retour_a0b0      10           7      0000
+        aller_a0b1       8           4      0110
+       retour_a0b1      11           7      0010
+        aller_a1b0       8           5      0101
+       retour_a1b0      11           8      0001
+        aller_a1b1       9           5      1011
+       retour_a1b1      12           8      0011
+  --------------------------------------------------------------------
+
+  PRIX : non suppose. Le tarif du premier tir (2 Spark pour 1 024
+  mesures) ne s applique pas forcement ici. A confirmer par la
+  plateforme avant tout envoi.
+
+  Plan (public / prive) : a confirmer aussi.
+
+  (rien envoye — ajouter --confirmer pour tirer)
+
