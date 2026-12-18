@@ -7,3 +7,4 @@ venv/
 .DS_Store
 .agent_tmp/
 *.log
+token-github.txt
