@@ -1,0 +1,21 @@
+
+MONTY HALL - 100000 parties
+====================================================
+
+REGLE 1 : l'animateur SAIT ou est la voiture
+  parties jouees   : 100000
+  garder sa porte  :  33.3 %  (33307 fois)
+  changer de porte :  66.7 %  (66693 fois)
+
+REGLE 2 : l'animateur OUVRE AU HASARD
+  parties tentees  : 100000
+  parties retenues : 66426
+  (les autres : il a revele la voiture)
+  garder sa porte  :  50.1 %
+  changer de porte :  49.9 %
+
+----------------------------------------------------
+  changer gagne :  66.7 %  quand il SAIT
+  changer gagne :  49.9 %  quand il OUVRE AU HASARD
+----------------------------------------------------
+
