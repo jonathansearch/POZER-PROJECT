@@ -175,7 +175,7 @@ sont les points** dans cette section, ce qui y a été calculé, et son statut.
 | **géométrie** | polygones exacts, remplissage, indice | remplissage, indice, unités, graphe multiplicatif | `[CALCULÉ]` |
 | **topologie** | sommets de complexes | persistance, `β₀ β₁ β₂`, Euler, contractilité | `[CALCULÉ]` |
 | **coût** | villes, distances | le voyageur à 4 villes, les trois circuits exacts | `[CALCULÉ]` — **la méthode ne résout pas** |
-| **jeux** | candidats d'une grille | sudoku : le **gel** mesure la difficulté (`ρ = −0,999`) | `[CALCULÉ]` |
+| **jeux** | candidats d'une grille | sudoku : le **gel** mesure la difficulté (`ρ = −0,999`) ; **P vs NP = lire (27) vs fermer (0 → 142)** — voir `SECTION-SUDOKU.md` | `[CALCULÉ]` |
 
 **Ce que le tableau montre :** les jeux sont **une ligne sur six**. La section binaire est **une
 ligne sur six**. **La langue est plus large que chacune.**
